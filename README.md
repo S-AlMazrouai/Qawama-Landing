@@ -18,8 +18,9 @@ Qawama (قواما) is a personal finance app that automatically tracks, categor
 - Budget tracking with alerts
 - Financial insights and spending trends
 - Full Arabic language support with RTL layout
-- Privacy-first — all data stays on your device
+- Privacy-first — data stays on your device unless you turn on encrypted backup
 - Optional encrypted cloud backup
+- Full privacy policy: [English](privacy.html) · [العربية](privacy-ar.html)
 
 ## Tech Stack (Landing Page)
 

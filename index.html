@@ -633,7 +633,7 @@
       <div class="hero__spec">
         <div><div class="k">Made for</div><div class="v">Oman · GCC</div><div class="ar">خليج</div></div>
         <div><div class="k">Currency</div><div class="v">OMR · 3 decimals</div><div class="ar">ر.ع.</div></div>
-        <div><div class="k">Privacy</div><div class="v">On-device only</div><div class="ar">محلي</div></div>
+        <div><div class="k">Privacy</div><div class="v">On-device first</div><div class="ar">محلي أولًا</div></div>
         <div><div class="k">Languages</div><div class="v">العربية · English</div><div class="ar">ثنائي</div></div>
       </div>
     </div>
@@ -931,7 +931,7 @@
       <div class="how__step-num-row"><span class="how__step-num">i.</span></div>
       <h3>It reads the message.</h3>
       <span class="ar">يقرأ الرسالة</span>
-      <p class="qw-dropcap">When your bank sends an SMS, Qawama parses it on your phone. Bank Muscat, NBO, Bank Dhofar, Sohar, Bank Nizwa, Alizz — all supported. Nothing leaves the device.</p>
+      <p class="qw-dropcap">When your bank sends an SMS, Qawama parses it on your phone. Bank Muscat, NBO, Bank Dhofar, Sohar, Bank Nizwa, Alizz — all supported. Nothing is uploaded unless you turn on encrypted backup.</p>
     </div>
     <div class="how__step">
       <div class="how__step-num-row">
@@ -1165,7 +1165,7 @@
         <h3 class="features__heading">Reads your bank SMS</h3>
         <span class="features__ar">قراءة الرسائل</span>
       </div>
-      <p class="features__desc">Bank Muscat, NBO, Bank Dhofar, Sohar, Bank Nizwa, Alizz. Parsed on-device — never sent anywhere.</p>
+      <p class="features__desc">Bank Muscat, NBO, Bank Dhofar, Sohar, Bank Nizwa, Alizz. Parsed on-device — not uploaded unless you turn on encrypted backup.</p>
       <div class="features__motif"></div>
     </div>
     <div class="features__row">
@@ -1206,7 +1206,7 @@
         <h3 class="features__heading">On-device first</h3>
         <span class="features__ar">محلي أولًا</span>
       </div>
-      <p class="features__desc">Your data stays on your phone. Optional encrypted backup uses a passphrase only you hold.</p>
+      <p class="features__desc">Your data stays on your phone unless you turn on the optional encrypted backup, which uses a passphrase only you hold.</p>
       <div class="features__motif">
         <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true">
           <g fill="none" stroke="#A07C3E" stroke-width="1.2">
@@ -1250,7 +1250,7 @@
         <h3 class="privacy__heading">Your data stays yours</h3>
         <span class="privacy__ar">بياناتك ملكك</span>
       </div>
-      <p class="privacy__desc">All financial data — transactions, budgets, categories — is stored locally on your device. We do not run servers that hold your records.</p>
+      <p class="privacy__desc">All financial data — transactions, budgets, categories, and the bank message text behind each SMS import — is stored on your device. It stays there unless you turn on encrypted cloud backup. We do not run servers that hold your records.</p>
     </div>
     <div class="privacy__row">
       <span class="privacy__num">02</span>
@@ -1258,7 +1258,7 @@
         <h3 class="privacy__heading">What the app touches</h3>
         <span class="privacy__ar">ما يصل إليه</span>
       </div>
-      <p class="privacy__desc">SMS — only bank transaction messages, parsed on-device. Network — only for exchange rates, Firebase authentication, and the optional encrypted backup. Storage — to save your data locally.</p>
+      <p class="privacy__desc">SMS — only messages from supported bank senders, parsed on-device; other messages and one-time passwords are never saved. Network — only for optional Google sign-in (Firebase), the optional encrypted backup (Supabase), exchange rates (currency codes only), and notification registration (Firebase Cloud Messaging). Storage — to save your data locally.</p>
     </div>
     <div class="privacy__row">
       <span class="privacy__num">03</span>
@@ -1266,7 +1266,7 @@
         <h3 class="privacy__heading">Encrypted cloud backup</h3>
         <span class="privacy__ar">نسخ مشفّر</span>
       </div>
-      <p class="privacy__desc">Backup is opt-in. When you enable it, your data is encrypted on-device with AES-256 using a passphrase only you know, then stored on Supabase. We cannot read it. Only you can decrypt it.</p>
+      <p class="privacy__desc">Backup is opt-in and needs Google sign-in. When you enable it, a copy of your data — including the text of your bank messages — is encrypted on-device with AES-256, using a key derived from a passphrase only you know, then uploaded to Supabase. We cannot read it. Only you can decrypt it; if you lose the passphrase, the backup cannot be restored.</p>
     </div>
     <div class="privacy__row">
       <span class="privacy__num">04</span>
@@ -1274,7 +1274,7 @@
         <h3 class="privacy__heading">No ads. No tracking.</h3>
         <span class="privacy__ar">بدون إعلانات</span>
       </div>
-      <p class="privacy__desc">No advertisements, no analytics trackers, no third-party SDKs beyond Firebase for authentication and push. Your information is not sold, shared, or monetized.</p>
+      <p class="privacy__desc">No advertisements, no advertising identifiers, no analytics or crash reporting. Firebase (sign-in, notifications), Supabase (backup) and ExchangeRate-API (rates) only process data for the feature you use. Your information is not sold, shared, or monetized.</p>
     </div>
     <div class="privacy__row">
       <span class="privacy__num">05</span>
@@ -1282,7 +1282,7 @@
         <h3 class="privacy__heading">Data deletion</h3>
         <span class="privacy__ar">حذف البيانات</span>
       </div>
-      <p class="privacy__desc">Delete your account from inside the app or by email. All deletion is immediate and final. See the <a href="delete-data.html">Data Deletion Policy</a> for the exact steps.</p>
+      <p class="privacy__desc">Data on your phone is removed by uninstalling Qawama or clearing its storage. To delete your cloud backup, email <a href="mailto:qawama.app@gmail.com">qawama.app@gmail.com</a> from the Google account you signed in with; we delete it within 30 days. Signing out does not delete it. See the <a href="delete-data.html">Data Deletion Policy</a> for the exact steps.</p>
     </div>
     <div class="privacy__row">
       <span class="privacy__num">06</span>
@@ -1291,6 +1291,16 @@
         <span class="privacy__ar">تواصل</span>
       </div>
       <p class="privacy__desc">Questions, corrections, deletion requests: <a href="mailto:qawama.app@gmail.com">qawama.app@gmail.com</a>.</p>
+    </div>
+    <div class="privacy__row">
+      <span class="privacy__num">07</span>
+      <div>
+        <h3 class="privacy__heading">The full policy</h3>
+        <span class="privacy__ar">السياسة كاملة</span>
+      </div>
+      <p class="privacy__desc"
+         data-en='This is a summary. The full policy covers every permission and service in detail: <a href="privacy.html">read the Privacy Policy</a> · <a href="privacy-ar.html" lang="ar">العربية</a>.'
+         data-ar='<span dir="rtl" lang="ar" style="display:block">هذا ملخّص، والسياسة الكاملة تشرح كل إذنٍ وخدمة بالتفصيل: <a href="privacy-ar.html">اقرأ سياسة الخصوصية</a> · <a href="privacy.html" lang="en">English</a>.</span>'>This is a summary. The full policy covers every permission and service in detail: <a href="privacy.html">read the Privacy Policy</a> · <a href="privacy-ar.html" lang="ar">العربية</a>.</p>
     </div>
   </div>
 </section>
@@ -1347,6 +1357,7 @@
   <div class="footer__center">made with consideration · Sultanate of Oman</div>
   <div class="footer__links">
     <a href="#privacy">Privacy</a>
+    <span data-en='<a href="privacy.html">Privacy policy</a>' data-ar='<a href="privacy-ar.html">سياسة الخصوصية</a>'><a href="privacy.html">Privacy policy</a></span>
     <a href="delete-data.html">Data deletion</a>
     <a href="mailto:qawama.app@gmail.com">Contact</a>
   </div>
