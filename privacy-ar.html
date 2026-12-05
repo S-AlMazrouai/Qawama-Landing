@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>قواما — سياسة الخصوصية</title>
+<meta name="description" content="سياسة خصوصية تطبيق قواما: ما يقرؤه التطبيق، وما يحفظه على هاتفك، والمرّات القليلة التي يغادر فيها شيءٌ هاتفك.">
+<meta name="theme-color" content="#ECE3CC">
+<link rel="alternate" hreflang="ar" href="privacy-ar.html">
+<link rel="alternate" hreflang="en" href="privacy.html">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400;1,700&family=Newsreader:ital,wght@0,400;0,500;0,600;1,400;1,500&family=IBM+Plex+Sans:wght@300;400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill='none' stroke='%23B8552E' stroke-width='2' stroke-linejoin='miter' d='M32 0 L37.6 18.6 L55 9.4 L45.8 26.4 L64 32 L45.8 37.6 L55 54.6 L37.6 45.4 L32 64 L26.4 45.4 L9 54.6 L18.2 37.6 L0 32 L18.2 26.4 L9 9.4 L26.4 18.6 Z'/%3E%3C/svg%3E">
+
+<style>
+  :root {
+    --bg: #ECE3CC; --bg-2: #E3D9BD; --surface: #F3ECD8; --surface-2: #EBE1C4;
+    --ink: #1A2540; --ink-2: #2C3957; --ink-3: #4A5475; --muted: #7A7560;
+    --rule: #C4B896; --rule-2: #D3C9AA;
+    --accent: #B8552E; --gold: #A07C3E;
+
+    --font-display: "Amiri", "Newsreader", serif;
+    --font-body: "Amiri", "IBM Plex Sans Arabic", serif;
+    --font-sans: "IBM Plex Sans Arabic", "IBM Plex Sans", system-ui, sans-serif;
+    --font-arabic: "Amiri", "IBM Plex Sans Arabic", serif;
+    --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body { background: var(--bg); color: var(--ink); font-family: var(--font-arabic); font-size: 17px; line-height: 1.85; -webkit-font-smoothing: antialiased; }
+  a { color: var(--accent); text-decoration: none; border-bottom: 1px solid var(--rule); }
+  a:hover { border-color: var(--accent); }
+  button { font: inherit; cursor: pointer; }
+
+  .qw-eyebrow { font-family: var(--font-sans); font-size: 11px; letter-spacing: 0.16em; color: var(--muted); font-weight: 500; }
+  .qw-page-header {
+    display: flex; justify-content: space-between; align-items: baseline;
+    padding-bottom: 8px; font-family: var(--font-sans); font-size: 11px;
+    letter-spacing: 0.12em; color: var(--muted);
+  }
+  .qw-page-header .latin { font-family: var(--font-display); font-style: italic; letter-spacing: 0; color: var(--gold); font-size: 13px; }
+
+  /* Nav */
+  .nav {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 20px 64px; border-bottom: 1px solid var(--rule);
+    max-width: 1280px; margin: 0 auto;
+  }
+  .nav__brand { display: flex; align-items: center; gap: 12px; text-decoration: none; border: none; }
+  .nav__brand .word-ar { font-family: var(--font-arabic); font-size: 24px; color: var(--ink); font-weight: 700; }
+  .nav__brand .word { font-family: var(--font-display); font-size: 18px; color: var(--accent); font-style: italic; }
+  .nav__links { display: flex; gap: 32px; align-items: center; }
+  .nav__link { display: flex; flex-direction: column; align-items: center; gap: 2px; text-decoration: none; border: none; }
+  .nav__link .ar { font-family: var(--font-arabic); font-size: 16px; color: var(--ink-2); font-weight: 500; }
+  .nav__link .en { font-family: var(--font-display); font-size: 10px; color: var(--gold); font-style: italic; letter-spacing: 0.04em; }
+  .nav__link:hover .ar { color: var(--accent); }
+  .lang-toggle { background: transparent; border: none; padding: 6px 8px; color: var(--accent); font-family: var(--font-sans); font-size: 11px; letter-spacing: 0.16em; font-weight: 600; }
+  .lang-toggle:hover { color: var(--ink); }
+
+  /* Page */
+  .page { max-width: 880px; margin: 0 auto; padding: 80px 64px 96px; }
+  .page__back {
+    display: inline-flex; align-items: center; gap: 6px; margin-bottom: 40px;
+    font-family: var(--font-sans); font-size: 12px; letter-spacing: 0.12em;
+    color: var(--accent); font-weight: 600; border: none;
+  }
+  .page__back:hover { color: var(--ink); }
+
+  .page__title-row {
+    display: flex; justify-content: space-between; align-items: baseline;
+    border-bottom: 1px solid var(--rule); padding-bottom: 16px; margin-bottom: 40px;
+  }
+  .page__title { font-family: var(--font-arabic); font-size: 52px; color: var(--ink); margin: 0; font-weight: 700; line-height: 1.15; }
+  .page__title em { color: var(--accent); font-style: normal; }
+  .page__title .latin { display: block; font-family: var(--font-display); font-size: 22px; color: var(--gold); font-style: italic; margin-top: 8px; font-weight: 400; letter-spacing: -0.01em; }
+  .page__meta { font-family: var(--font-display); font-style: italic; font-size: 13px; color: var(--muted); }
+
+  .page h3 {
+    display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap;
+    font-family: var(--font-arabic); font-size: 26px; color: var(--ink);
+    margin: 48px 0 12px; font-weight: 700; line-height: 1.3;
+    border-top: 1px solid var(--rule); padding-top: 28px;
+  }
+  .page h3 .latin { font-family: var(--font-display); font-size: 16px; color: var(--accent); font-style: italic; font-weight: 400; }
+  .page p { font-family: var(--font-arabic); font-size: 17px; line-height: 1.95; color: var(--ink-2); margin: 0 0 14px; }
+  .page ul { list-style: none; padding: 0; margin: 0 0 14px; }
+  .page li {
+    font-family: var(--font-arabic); font-size: 17px; line-height: 1.95; color: var(--ink-2);
+    padding-right: 24px; position: relative; margin-bottom: 8px;
+  }
+  .page li::before {
+    content: "◇"; position: absolute; right: 0; top: 1px; color: var(--accent); font-size: 14px;
+  }
+
+  /* Footer */
+  .footer {
+    padding: 32px 64px; display: grid; grid-template-columns: 1fr auto 1fr;
+    gap: 32px; align-items: center; max-width: 1280px; margin: 0 auto;
+    border-top: 1px solid var(--rule);
+  }
+  .footer__brand { display: flex; align-items: center; gap: 10px; }
+  .footer__brand .word-ar { font-family: var(--font-arabic); font-size: 16px; color: var(--ink-2); font-weight: 700; }
+  .footer__brand .word { font-family: var(--font-display); font-size: 12px; color: var(--gold); font-style: italic; }
+  .footer__center { font-family: var(--font-arabic); font-style: italic; font-size: 14px; color: var(--gold); text-align: center; }
+  .footer__links { display: flex; gap: 20px; font-size: 13px; color: var(--muted); justify-content: flex-start; font-family: var(--font-arabic); }
+  .footer__links a { color: var(--muted); border: none; }
+  .footer__links a:hover { color: var(--accent); }
+
+  @media (max-width: 880px) {
+    .nav { padding: 16px 24px; flex-wrap: wrap; gap: 16px; }
+    .nav__links { gap: 18px; flex-wrap: wrap; justify-content: flex-start; }
+    .page { padding: 48px 24px 64px; }
+    .page__title-row { flex-direction: column; align-items: flex-start; gap: 8px; }
+    .page__title { font-size: 38px; }
+    .page h3 { font-size: 22px; }
+    .footer { grid-template-columns: 1fr; text-align: center; gap: 12px; padding: 24px; }
+    .footer__links { justify-content: center; flex-wrap: wrap; }
+  }
+
+  /* Privacy policy additions */
+  .page h2 {
+    display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap;
+    font-family: var(--font-arabic); font-size: 26px; color: var(--ink);
+    margin: 48px 0 12px; font-weight: 700; line-height: 1.3;
+    border-top: 1px solid var(--rule); padding-top: 28px; scroll-margin-top: 16px;
+  }
+  .page > p:first-of-type { font-size: 19px; color: var(--ink); }
+  .page strong { color: var(--ink); font-weight: 700; }
+  .page p a, .page li a { overflow-wrap: anywhere; }
+  bdi { unicode-bidi: isolate; }
+  .summary { background: var(--surface); border: 1px solid var(--rule); border-right: 3px solid var(--accent); padding: 20px 24px 8px; margin: 32px 0 8px; }
+  .lang-link { font-family: var(--font-display); font-size: 15px; font-style: italic; color: var(--accent); border: none; }
+  .lang-link:hover { color: var(--ink); }
+  @media (max-width: 880px) {
+    .page h2 { font-size: 22px; }
+    .nav__links { gap: 16px; }
+    .page__title-row { margin-bottom: 24px; }
+    .summary { padding: 16px 18px 4px; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <a href="index.html" class="nav__brand">
+    <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true">
+      <path fill="none" stroke="#B8552E" stroke-width="1.2" stroke-linejoin="miter"
+        d="M11 0 L12.94 6.39 L18.94 3.22 L15.76 9.21 L22 11 L15.76 12.79 L18.94 18.78 L12.94 15.61 L11 22 L9.06 15.61 L3.06 18.78 L6.24 12.79 L0 11 L6.24 9.21 L3.06 3.22 L9.06 6.39 Z"/>
+    </svg>
+    <span class="word-ar">قواما</span>
+    <span class="word" lang="en">Qawama</span>
+  </a>
+  <div class="nav__links">
+    <a class="nav__link" href="index.html"><span class="ar">الرئيسية</span><span class="en" lang="en">home</span></a>
+    <a class="nav__link" href="delete-data-ar.html"><span class="ar">حذف البيانات</span><span class="en" lang="en">data deletion</span></a>
+    <a class="lang-link" href="privacy.html" lang="en" hreflang="en">English</a>
+  </div>
+</nav>
+
+<main class="page">
+  <a class="page__back" href="index.html">← الرجوع للرئيسية</a>
+
+  <div class="qw-page-header" style="margin-bottom: 24px;">
+    <span>سياسة الخصوصية · <span class="latin" lang="en">Privacy policy</span></span>
+    <span><bdi>com.qawama.app</bdi></span>
+  </div>
+
+  <div class="page__title-row">
+    <h1 class="page__title">سياسة <em>الخصوصية</em><span class="latin" lang="en">Qawama · Privacy policy</span></h1>
+    <div class="page__meta">تاريخ السريان: ٢٩ نوفمبر ٢٠٢٦</div>
+  </div>
+
+<p>قواما تطبيقٌ لإدارة الميزانية، يحوّل رسائل المعاملات التي يرسلها إليك بنكك إلى سجلٍّ يبيّن أين يذهب مالك. توضح هذه السياسة ما يقرؤه التطبيق، وما يحفظه، والمرّات القليلة التي يغادر فيها شيءٌ هاتفك.</p>
+
+<div class="summary" role="note">
+  <ul>
+    <li>تُقرأ رسائل بنكك وتُعالَج <strong>على هاتفك</strong>، ولا تُرفع.</li>
+    <li>تُحفظ معاملاتك <strong>على هاتفك</strong>، وليس لدينا خادمٌ يحتفظ بها.</li>
+    <li>لا يغادر الهاتفَ شيءٌ إلا إذا استخدمتَ ميزةً تحتاج إلى ذلك: تسجيل الدخول، أو النسخ الاحتياطي السحابي، أو أسعار الصرف، أو الإشعارات. وكلٌّ منها موضّح أدناه.</li>
+    <li>لا إعلانات، ولا أدوات تحليل، ولا تقارير أعطال. ولا نبيع بياناتك ولا نشاركها.</li>
+  </ul>
+</div>
+
+<h2 id="s1">١. الرسائل النصية</h2>
+<p><strong>ما الذي يُقرأ.</strong> إن سمحتَ بذلك، يقرأ قواما الرسائل الواردة من البنوك التي يدعمها: بنك مسقط، والبنك الوطني العُماني، وبنك ظفار، والبنك العربي العُماني، وصحار الدولي، وبنك العز الإسلامي، وبنك نزوى، وأمريكان إكسبريس عُمان. يمنح إذن الرسائل في أندرويد وصولاً إلى صندوق الرسائل كله، لذا يتحقق التطبيق من مُرسِل كل رسالة ويتجاهل كل ما لم يأتِ من أحد هذه البنوك. ولا تُحفظ أبداً رسائل الأشخاص ولا الشركات الأخرى ولا كلمات المرور المؤقتة.</p>
+<p><strong>لماذا.</strong> لإنشاء معاملاتك تلقائياً بمبلغها وتاجرها وتاريخها وعملتها وآخر أرقام البطاقة أو الحساب، وتصنيف كل معاملة.</p>
+<p><strong>كيف.</strong> تُقرأ الرسائل بطريقتين، ولا تعمل أيٌّ منهما إلا بعد موافقتك على شرحٍ داخل التطبيق ثم على طلب الإذن من أندرويد: فحصٌ للرسائل الموجودة في صندوقك تبدؤه أنت، وإعدادٌ اختياري هو «قراءة الرسائل تلقائياً» يقرأ رسائل البنك الجديدة عند وصولها.</p>
+<p><strong>أين.</strong> يجري كل ذلك على هاتفك. ويحتفظ التطبيق مع كل معاملة بنصّ رسالة البنك التي جاءت منها، كي لا يستورد الرسالة نفسها مرتين. ويبقى هذا النص على هاتفك، إلا داخل نسخةٍ احتياطية تختار أنت إنشاءها (<a href="#cloud-backup">البندان ٤</a> و<a href="#s5">٥</a>).</p>
+<p><strong>الإيقاف.</strong> أوقف «قراءة الرسائل تلقائياً» من الإعدادات، أو اسحب إذن الرسائل من إعدادات أندرويد لتطبيق قواما. ويمكنك مع ذلك إضافة المعاملات بيدك أو استيراد كشف حساب.</p>
+
+<h2 id="s2">٢. البيانات المحفوظة على هاتفك</h2>
+<p>يحفظ التطبيق بياناته في قاعدة بيانات على هاتفك: المعاملات (المبلغ والتاجر والتاريخ والفئة والحساب والملاحظات، ونصّ رسالة البنك لما استُورد من الرسائل)، والفئات، والميزانيات، وأهداف الادخار، وقواعد التصنيف التي تضعها، وأسماء الحسابات والبطاقات (اسم البنك وآخر أربعة أرقام فقط)، والوسوم، والمدفوعات المتكررة، وسلّة المعاملات المحذوفة، والإشعارات داخل التطبيق. وتُحفظ الإعدادات وأسعار الصرف المؤقتة في تفضيلات التطبيق المحلية. ولا نستطيع رؤية شيءٍ من ذلك.</p>
+<p>تُقرأ كشوف الحساب التي تستوردها (بصيغة <bdi>PDF</bdi> أو <bdi>CSV</bdi>) على الهاتف، وتُحفظ المعاملات الموجودة فيها، ولا يُرفع الملف نفسه.</p>
+
+<h2 id="s3">٣. تسجيل الدخول بحساب جوجل (اختياري)</h2>
+<p>يعمل قواما كاملاً بلا حساب. فإن اخترتَ تسجيل الدخول بحساب جوجل، تتولّى ذلك خدمة المصادقة من جوجل فايربيس. وتشارك جوجل مع التطبيق اسمك وبريدك الإلكتروني وصورة ملفك ومعرّف حسابك في جوجل، وتمنح فايربيس التطبيقَ معرّفَ مستخدم. يعرض التطبيق اسمك وبريدك وصورتك في الإعدادات، ولا يستخدم معرّف المستخدم إلا لتمييز نسختك الاحتياطية السحابية وجزءاً من مفتاح تشفيرها. ولا يلزم تسجيل الدخول إلا للنسخ الاحتياطي السحابي.</p>
+
+<h2 id="cloud-backup">٤. النسخ الاحتياطي السحابي (اختياري)</h2>
+<p>إن كنتَ مسجّل الدخول واخترتَ النسخ الاحتياطي، يرفع التطبيق نسخةً من بياناتك (كل ما ذُكر في البند ٢، ومنه نصوص رسائل البنك) إلى قاعدة بيانات تستضيفها خدمة سوبابيس. وقبل الرفع تُضغط البيانات و<strong>تُشفَّر على هاتفك</strong> بمعيار <bdi>AES-256</bdi>، بمفتاحٍ مشتقٍّ من عبارة مرور تختارها أنت ومن معرّف المستخدم. لا نعرف عبارة مرورك ولا نستطيع قراءة النسخة؛ وإن نسيتَ العبارة تعذّرت الاستعادة. ويحمل كل صفٍّ محفوظ، دون تشفير، معرّفَ المستخدم في فايربيس واسمَ الجدول ووقتَ النسخ. ويتم الرفع عبر اتصالٍ مشفّر <bdi>HTTPS</bdi>.</p>
+<p id="delete-backup"><strong>حذف النسخة السحابية.</strong> لا يتضمن التطبيق بعدُ زرّاً لحذف نسختك السحابية. ولحذفها راسلنا على <a href="mailto:qawama.app@gmail.com"><bdi>qawama.app@gmail.com</bdi></a> من حساب جوجل الذي سجّلت به الدخول، وسنحذفها خلال ٣٠ يوماً. ولا يحذفها تسجيلُ الخروج.</p>
+
+<h2 id="s5">٥. ملف النسخة الاحتياطية المحلي</h2>
+<p>تتيح لك الإعدادات حفظ ملفٍّ للنسخة الاحتياطية ومشاركته إلى مكانٍ تختاره (كمساحة تخزين سحابية أو رسالة إلى نفسك). هذا الملف <strong>غير مشفّر</strong>: من يحصل عليه يستطيع قراءة معاملاتك ونصوص رسائل البنك. ولا يذهب إلا حيث ترسله، وحفظه مسؤوليتك. ويسري الأمر نفسه على ملفات التصدير بصيغة <bdi>CSV</bdi> و<bdi>PDF</bdi>.</p>
+
+<h2 id="s6">٦. أسعار الصرف</h2>
+<p>إذا كانت المعاملة بعملةٍ غير الريال العُماني، أو ضغطتَ «تحديث الأسعار»، يطلب التطبيق السعر من خدمة <bdi>ExchangeRate-API</bdi>. لا يتضمن الطلب إلا رموز العملات (مثل الدولار إلى الريال العُماني) ومفتاح التطبيق لدى الخدمة، ولا تُرسَل مبالغ ولا أسماء تجار ولا رسائل. وككل طلبٍ عبر الإنترنت، يكشف الطلبُ عنوانَ جهازك على الشبكة لتلك الخدمة. وتُحفظ الأسعار مؤقتاً على الهاتف.</p>
+
+<h2 id="s7">٧. الإشعارات</h2>
+<p>تُنشأ تنبيهات الميزانية (الاقتراب من الحد أو تجاوزه) على هاتفك وتظهر إشعاراتٍ محلية. ويسجّل التطبيق كذلك لدى خدمة الإشعارات من جوجل فايربيس، التي تمنح الجهاز رمزاً للإشعارات ومعرّفاً لتثبيت فايربيس. لا نرسل حالياً إشعاراتٍ عن بُعد، ولا يُرسَل الرمز إلينا ولا نحفظه. ويمكنك إيقاف الإشعارات من الإعدادات أو من إعدادات أندرويد.</p>
+
+<h2 id="s8">٨. رسالة الملاحظات</h2>
+<p>إذا ضغطتَ «إرسال ملاحظات» يفتح تطبيق البريد مسودةً تتضمن إصدار التطبيق وطراز هاتفك وإصدار أندرويد. ولا يُرسَل شيءٌ ما لم ترسل الرسالة بنفسك.</p>
+
+<h2 id="s9">٩. ما لا نفعله</h2>
+<ul>
+  <li>لا إعلانات، ولا معرّفات إعلانية.</li>
+  <li>لا أدوات تحليل ولا تقارير أعطال.</li>
+  <li>لا نبيع بياناتك ولا نؤجّرها ولا نشاركها مع أحد. والخدمات المذكورة أعلاه (جوجل فايربيس، وسوبابيس، وخدمة أسعار الصرف) لا تعالج البيانات إلا لتقديم الميزة التي تستخدمها.</li>
+  <li>لا نستخدم بيانات الرسائل في غير إنشاء معاملاتك.</li>
+</ul>
+
+<h2 id="s10">١٠. الأمان</h2>
+<p>تستخدم كل اتصالات الشبكة <bdi>HTTPS</bdi>، ويرفض التطبيق الاتصالات غير المشفّرة. وتُشفَّر النسخ الاحتياطية السحابية على هاتفك قبل الرفع. وتحمي البياناتِ على الهاتف عزلةُ التطبيقات في أندرويد وقفلُ شاشة هاتفك.</p>
+
+<h2 id="s11">١١. الاحتفاظ بالبيانات وحذفها</h2>
+<ul>
+  <li><strong>معاملة واحدة:</strong> احذفها من التطبيق، فتنتقل إلى «المعاملات المحذوفة» في الإعدادات، ومنها تحذفها نهائياً.</li>
+  <li><strong>كل ما على هاتفك:</strong> أزِل تثبيت قواما، أو امسح بياناته من إعدادات أندرويد (التطبيقات ← قواما ← التخزين ← مسح التخزين). يحذف ذلك قاعدة البيانات والإعدادات نهائياً. ولا يوجد في التطبيق بعدُ زرٌّ منفصل لحذف كل شيء.</li>
+  <li><strong>النسخة السحابية:</strong> انظر <a href="#cloud-backup">البند ٤</a>.</li>
+  <li><strong>تسجيل الدخول بجوجل:</strong> سجّل الخروج من الإعدادات. ويمكنك إلغاء وصول قواما إلى حسابك من إعدادات حساب جوجل، في قسم الأمان، ضمن التطبيقات التابعة لجهات خارجية.</li>
+</ul>
+
+<h2 id="s12">١٢. الأطفال</h2>
+<p>قواما تطبيقٌ للشؤون المالية الشخصية موجّهٌ إلى البالغين، وليس موجّهاً إلى الأطفال دون الثالثة عشرة، ولا نجمع عن علمٍ بياناتٍ عنهم.</p>
+
+<h2 id="s13">١٣. التعديلات</h2>
+<p>إذا تغيّرت هذه السياسة فسنحدّث هذه الصفحة وتاريخ السريان أعلاه، وسنعرض التغييرات المهمة في التطبيق أيضاً.</p>
+
+<h2 id="s14">١٤. التواصل</h2>
+<p>للأسئلة والطلبات: <a href="mailto:qawama.app@gmail.com"><bdi>qawama.app@gmail.com</bdi></a></p>
+</main>
+
+<footer class="footer">
+  <div class="footer__brand">
+    <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+      <path fill="none" stroke="#B8552E" stroke-width="1.2" stroke-linejoin="miter"
+        d="M8 0 L9.4 4.65 L13.78 2.34 L11.47 6.72 L16 8 L11.47 9.28 L13.78 13.66 L9.4 11.35 L8 16 L6.6 11.35 L2.22 13.66 L4.53 9.28 L0 8 L4.53 6.72 L2.22 2.34 L6.6 4.65 Z"/>
+    </svg>
+    <span class="word-ar">© ٢٠٢٦ قواما</span>
+    <span class="word" lang="en">Qawama</span>
+  </div>
+  <div class="footer__center">صُنع بعناية · سلطنة عُمان</div>
+  <div class="footer__links">
+    <a href="index.html">الرئيسية</a>
+    <a href="privacy.html" lang="en">English</a>
+    <a href="delete-data-ar.html">حذف البيانات</a>
+    <a href="mailto:qawama.app@gmail.com">تواصل</a>
+  </div>
+</footer>
+
+</body>
+</html>
