@@ -931,7 +931,7 @@
       <div class="how__step-num-row"><span class="how__step-num">i.</span></div>
       <h3>It reads the message.</h3>
       <span class="ar">يقرأ الرسالة</span>
-      <p class="qw-dropcap">When your bank sends an SMS, Qawama parses it on your phone. Bank Muscat, NBO, Bank Dhofar, Sohar, Bank Nizwa, Alizz — all supported. Nothing is uploaded unless you turn on encrypted backup.</p>
+      <p class="qw-dropcap">When your bank sends an SMS, Qawama parses it on your phone. Bank Muscat, NBO, Bank Dhofar, Sohar, Bank Nizwa, Alizz — all supported. Qawama never uploads the message text, not even in a backup.</p>
     </div>
     <div class="how__step">
       <div class="how__step-num-row">
@@ -1165,7 +1165,7 @@
         <h3 class="features__heading">Reads your bank SMS</h3>
         <span class="features__ar">قراءة الرسائل</span>
       </div>
-      <p class="features__desc">Bank Muscat, NBO, Bank Dhofar, Sohar, Bank Nizwa, Alizz. Parsed on-device — not uploaded unless you turn on encrypted backup.</p>
+      <p class="features__desc">Bank Muscat, NBO, Bank Dhofar, Sohar, Bank Nizwa, Alizz. Parsed on-device — Qawama never uploads the message text, not even in a backup.</p>
       <div class="features__motif"></div>
     </div>
     <div class="features__row">
@@ -1250,7 +1250,7 @@
         <h3 class="privacy__heading">Your data stays yours</h3>
         <span class="privacy__ar">بياناتك ملكك</span>
       </div>
-      <p class="privacy__desc">All financial data — transactions, budgets, categories, and the bank message text behind each SMS import — is stored on your device. It stays there unless you turn on encrypted cloud backup. We do not run servers that hold your records.</p>
+      <p class="privacy__desc">All financial data — transactions, budgets, categories, rules — is stored on your device, along with the text of each bank message. Qawama never uploads that text, not even in a backup. The rest stays on your phone unless you turn on encrypted cloud backup. We do not run servers that hold your records.</p>
     </div>
     <div class="privacy__row">
       <span class="privacy__num">02</span>
@@ -1266,7 +1266,7 @@
         <h3 class="privacy__heading">Encrypted cloud backup</h3>
         <span class="privacy__ar">نسخ مشفّر</span>
       </div>
-      <p class="privacy__desc">Backup is opt-in and needs Google sign-in. When you enable it, a copy of your data — including the text of your bank messages — is encrypted on-device with AES-256, using a key derived from a passphrase only you know, then uploaded to Supabase. We cannot read it. Only you can decrypt it; if you lose the passphrase, the backup cannot be restored.</p>
+      <p class="privacy__desc">Backup is opt-in and needs Google sign-in. When you enable it, a copy of your transactions, categories, budgets, rules and the rest of your ledger is encrypted on-device with AES-256, using a key derived from a passphrase only you know, then uploaded to Supabase. The text of your bank messages is not included: each SMS transaction carries only a one-way fingerprint, used to avoid importing the same message twice after a restore. We cannot read the backup. Only you can decrypt it; if you lose the passphrase, it cannot be restored.</p>
     </div>
     <div class="privacy__row">
       <span class="privacy__num">04</span>

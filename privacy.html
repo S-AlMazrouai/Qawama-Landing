@@ -175,14 +175,14 @@
 
   <div class="page__title-row">
     <h1 class="page__title">Privacy <em>policy</em><span class="ar" lang="ar">سياسة الخصوصية</span></h1>
-    <div class="page__meta">Effective 29 November 2026</div>
+    <div class="page__meta">Effective 5 December 2026</div>
   </div>
 
 <p>Qawama is a budgeting app. It turns the transaction messages your bank sends you into a ledger, so you can see where your money goes. This policy explains what the app reads, what it stores, and the few times anything leaves your phone.</p>
 
 <div class="summary" role="note">
   <ul>
-    <li>Your bank SMS are read and processed <strong>on your phone</strong>. They are not uploaded.</li>
+    <li>Your bank SMS are read and processed <strong>on your phone</strong>. Qawama never uploads their text, not even in a backup.</li>
     <li>Your transactions are stored <strong>on your phone</strong>. We have no server that holds them.</li>
     <li>Nothing leaves the phone unless you use a feature that needs it: sign-in, cloud backup, exchange rates or notifications. Each is described below.</li>
     <li>No ads. No analytics. No crash reporting. We do not sell or share your data.</li>
@@ -193,7 +193,8 @@
 <p><strong>What is read.</strong> If you allow it, Qawama reads SMS from the banks it supports: Bank Muscat, NBO, Bank Dhofar, OAB, Sohar International, Alizz Islamic Bank, Bank Nizwa and American Express Oman. Android's SMS permission gives access to the whole inbox, so the app checks who sent each message and ignores every message that is not from one of those bank senders. Messages from people and other companies, and one-time passwords, are never saved.</p>
 <p><strong>Why.</strong> To create your transactions automatically, with the amount, merchant, date, currency and the last digits of the card or account, and to file each one under a category.</p>
 <p><strong>How.</strong> SMS can be read in two ways, each only after you agree to an in-app explanation and Android's permission prompt: a scan of the messages already in your inbox, which you start yourself, and an optional "Auto-read SMS" setting that reads new bank messages as they arrive.</p>
-<p><strong>Where.</strong> All of this happens on your phone. For each transaction the app keeps the text of the bank message it came from, so it can avoid importing the same message twice. That text stays on your phone, except inside a backup you choose to make (<a href="#cloud-backup">sections 4</a> and <a href="#s5">5</a>).</p>
+<p><strong>Where.</strong> All of this happens on your phone. For each transaction the app keeps, on your phone, the text of the bank message it came from and a one-way fingerprint of it (a SHA-256 hash), so it can avoid importing the same message twice. <strong>Qawama never sends the message text off your phone</strong>, not even in a backup: backups carry only the fingerprint, which cannot be turned back into the message (<a href="#cloud-backup">sections 4</a> and <a href="#s5">5</a>). Android's own device backup is switched off for Qawama, so it does not copy your messages either.</p>
+<p id="sms-check"><strong>SMS check (diagnostic).</strong> Settings has a hidden testing screen, “SMS check”, that compares how the app reads your messages. It reads messages from sender names and short codes (never from phone numbers) on your phone only, and saves, imports and sends nothing. It can build a text report with example messages; account and card digits, references, codes and the names in transfers are hidden by default, and you can turn that off. You can read and edit the report, and it leaves your phone only if you tap Share and choose an app to send it to. This is the only way bank message text can leave your phone, and only you can do it.</p>
 <p><strong>Turning it off.</strong> Switch off Auto-read SMS in Settings, or remove the SMS permission in Android's settings for Qawama. You can still add transactions by hand or import a bank statement.</p>
 
 <h2 id="s2">2. Data stored on your phone</h2>
@@ -204,11 +205,11 @@
 <p>Qawama works fully without an account. If you choose to sign in with Google, sign-in is handled by Google Firebase Authentication. Google shares your name, email address, profile photo and a Google account identifier with the app, and Firebase gives the app a user ID. The app shows your name, email and photo in Settings, and uses the Firebase user ID only to label your cloud backup and as part of its encryption key. Signing in is needed only for cloud backup.</p>
 
 <h2 id="cloud-backup">4. Optional cloud backup</h2>
-<p>If you are signed in and choose to back up, the app uploads a copy of your data (all the tables listed in section 2, including the text of bank messages) to a database hosted by Supabase. Before upload, the data is compressed and <strong>encrypted on your phone</strong> with AES-256, using a key derived from a passphrase you choose and your user ID. We do not know your passphrase and cannot read the backup; if you lose the passphrase, the backup cannot be restored. Each stored backup row also carries, unencrypted, your Firebase user ID, the name of the table, and the time of the backup. Uploads use HTTPS.</p>
+<p>If you are signed in and choose to back up, the app uploads a copy of your data (all the tables listed in section 2, <strong>except the text of your bank messages</strong>: for each SMS transaction only its one-way fingerprint is included, so that a phone restored from the backup does not import the same message again) to a database hosted by Supabase. Before upload, the data is compressed and <strong>encrypted on your phone</strong> with AES-256, using a key derived from a passphrase you choose and your user ID. We do not know your passphrase and cannot read the backup; if you lose the passphrase, the backup cannot be restored. Each stored backup row also carries, unencrypted, your Firebase user ID, the name of the table, and the time of the backup. Uploads use HTTPS. Each backup replaces the previous one: only the latest copy is kept, and a backup made with this version also removes anything left from older versions, which did include message text.</p>
 <p id="delete-backup"><strong>Deleting a cloud backup.</strong> The app does not yet have a button to delete your cloud backup. To have it deleted, email us at <a href="mailto:qawama.app@gmail.com">qawama.app@gmail.com</a> from the Google account you signed in with, and we will delete it within 30 days. Signing out does not delete it.</p>
 
 <h2 id="s5">5. Local backup file</h2>
-<p>Settings lets you save a backup file and share it to a place you choose (for example a cloud drive or a message to yourself). This file is <strong>not encrypted</strong>: anyone who has it can read your transactions and bank message text. It goes only where you send it, and you are responsible for keeping it safe. The same applies to CSV and PDF exports.</p>
+<p>Settings lets you save a backup file and share it to a place you choose (for example a cloud drive or a message to yourself). This file is <strong>not encrypted</strong>: anyone who has it can read your transactions. It does not contain the text of your bank messages, only their fingerprints. It goes only where you send it, and you are responsible for keeping it safe. The same applies to CSV and PDF exports.</p>
 
 <h2 id="s6">6. Exchange rates</h2>
 <p>When a transaction is in a currency other than the Omani rial, or when you tap "Refresh Rates", the app asks ExchangeRate-API (exchangerate-api.com) for the rate. The request contains only the currency codes (for example USD to OMR) and the app's API key. No amounts, merchants or messages are sent. Like any web request, it reveals your device's IP address to that service. Rates are cached on the phone.</p>
