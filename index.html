@@ -515,7 +515,8 @@
     .hero, .verse-folio, .how, .app, .features, .privacy, .colophon { padding-left: 24px; padding-right: 24px; }
     .hero { padding-top: 56px; padding-bottom: 56px; }
     .hero__folio { display: none; }
-    .hero__grid { grid-template-columns: 1fr; margin-top: 16px; }
+    .hero__grid { grid-template-columns: minmax(0, 1fr); margin-top: 16px; }
+    .hero__grid > * { min-width: 0; }
     .hero__phone-wrap { margin-top: 32px; }
     .hero__phone-wrap .margin-note { display: none; }
     .hero__verse { font-size: 40px; }
@@ -566,6 +567,7 @@
     .hero__phone-wrap .phone { transform: scale(0.62); }
     .hero__phone-wrap { height: 480px; }
     .app__gallery-item .phone { transform: scale(0.52); margin-bottom: -370px; }
+    .app__gallery-item { max-width: 100%; overflow: hidden; }
   }
 </style>
 </head>
