@@ -3,6 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="alternate" hreflang="en" href="index.html">
+<link rel="alternate" hreflang="ar" href="index-ar.html">
+<link rel="alternate" hreflang="x-default" href="index.html">
 <title>Qawama (قواما) — Spend with balance.</title>
 <meta name="description" content="Qawama is a budgeting companion built on a single Quranic principle: spending that sits between excess and stinting. Reads your bank SMS on-device, classifies every transaction, and shows you which side of the line you stand on. Built for Oman and the GCC.">
 <meta name="theme-color" content="#ECE3CC">
@@ -110,7 +113,7 @@
   .nav__link .en { font-family: var(--font-display); font-size: 14px; color: var(--ink-2); font-weight: 500; }
   .nav__link .ar { font-family: var(--font-arabic); font-size: 11px; color: var(--gold); font-style: italic; }
   .nav__link:hover .en { color: var(--accent); }
-  .lang-toggle {
+  .lang-toggle { text-decoration: none; border: none;
     background: transparent; border: none; padding: 6px 8px; color: var(--accent);
     font-family: var(--font-sans); font-size: 10px; letter-spacing: 0.22em; text-transform: uppercase; font-weight: 600;
   }
@@ -145,6 +148,7 @@
     color: var(--ink); margin: 0 0 4px; font-weight: 400; direction: rtl;
   }
   .hero__verse .accent { color: var(--accent); }
+  .hero__ref { font-family: var(--font-sans); font-size: 10px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--muted); margin: 0 0 20px; font-weight: 500; }
   .hero__gloss {
     font-family: var(--font-display); font-style: italic; font-size: 32px; line-height: 1.2;
     color: var(--ink-2); margin: 0 0 36px; max-width: 520px; font-weight: 500;
@@ -493,10 +497,6 @@
   /* =========================================================
      BILINGUAL SWAP — EN/ع toggle behavior
      ========================================================= */
-  /* Default: English primary. When [data-script="ar"], swap visual emphasis on titles. */
-  html[data-script="ar"] body { font-family: var(--font-arabic); }
-  html[data-script="ar"] .hero__verse,
-  html[data-script="ar"] .verse-frame__verse { /* unchanged — already Arabic primary */ }
 
   /* =========================================================
      RESPONSIVE
@@ -587,10 +587,10 @@
   </a>
   <div class="nav__links">
     <a class="nav__link" href="#verse"><span class="en">The verse</span><span class="ar">الآية</span></a>
-    <a class="nav__link" href="#how"><span class="en">How it reads</span><span class="ar">كيف</span></a>
+    <a class="nav__link" href="#how"><span class="en">How it reads</span><span class="ar">كيف يقرأ</span></a>
     <a class="nav__link" href="#app"><span class="en">The app</span><span class="ar">التطبيق</span></a>
     <a class="nav__link" href="#privacy"><span class="en">Privacy</span><span class="ar">الخصوصية</span></a>
-    <button class="lang-toggle" onclick="toggleScript()" aria-label="Toggle primary script">EN · ع</button>
+    <a class="lang-toggle" href="index-ar.html" hreflang="ar" lang="ar">العربية</a>
     <a class="btn btn--sm" href="#cta">Get the app</a>
   </div>
 </nav>
@@ -613,14 +613,13 @@
 
   <div class="hero__grid">
     <div>
-      <div class="qw-eyebrow hero__eyebrow">For Muslims of the GCC · لِلمسلمين في الخليج</div>
+      <div class="qw-eyebrow hero__eyebrow">For Muslims of the GCC · للمسلمين في الخليج</div>
 
-      <p class="hero__verse">بَيْنَ ذَٰلِكَ <span class="accent">قَوَامًا</span></p>
+      <p class="hero__verse">﴿ بَيْنَ ذَٰلِكَ <span class="accent">قَوَامًا</span> ﴾</p>
+      <p class="hero__ref">Al-Furqān 25:67</p>
       <p class="hero__gloss">held in balance — neither extravagance, nor restraint.</p>
 
-      <p class="hero__body"
-         data-en="Qawama is a budgeting companion built around a single Quranic principle: <em>spending that sits between excess and stinting</em>. It reads your bank messages on-device, classifies every transaction, and shows you which side of the line you stand on."
-         data-ar="قواما رفيق ميزانية مبني على مبدأ قرآني واحد: <em>إنفاق بين الإسراف والإقتار</em>. يقرأ رسائل بنكك على جهازك، يصنّف كل معاملة، ويُظهر لك على أيّ جانب من الخط تقف.">
+      <p class="hero__body">
         Qawama is a budgeting companion built around a single Quranic principle:
         <em>spending that sits between excess and stinting</em>. It reads your bank
         messages on-device, classifies every transaction, and shows you which side
@@ -633,10 +632,10 @@
       </div>
 
       <div class="hero__spec">
-        <div><div class="k">Made for</div><div class="v">Oman · GCC</div><div class="ar">خليج</div></div>
+        <div><div class="k">Made for</div><div class="v">Oman · GCC</div><div class="ar">عُمان والخليج</div></div>
         <div><div class="k">Currency</div><div class="v">OMR · 3 decimals</div><div class="ar">ر.ع.</div></div>
-        <div><div class="k">Privacy</div><div class="v">On-device first</div><div class="ar">محلي أولًا</div></div>
-        <div><div class="k">Languages</div><div class="v">العربية · English</div><div class="ar">ثنائي</div></div>
+        <div><div class="k">Privacy</div><div class="v">On-device first</div><div class="ar">على هاتفك أولًا</div></div>
+        <div><div class="k">Languages</div><div class="v">العربية · English</div><div class="ar">بالعربية والإنجليزية</div></div>
       </div>
     </div>
 
@@ -647,7 +646,7 @@
         <div class="phone__screen">
           <div class="phone__status"><span>9:41</span><span></span></div>
           <div class="phone__notch"></div>
-          <div class="phone__folio"><span>FOLIO · 14 · DAILY</span><span class="ar">رمضان ١٤٤٧</span></div>
+          <div class="phone__folio"><span>FOLIO · 14 · DAILY</span><span class="ar">رمضان 1447</span></div>
           <div class="phone__content">
             <div class="ph-head">
               <div>
@@ -684,7 +683,7 @@
                 <div class="meter">
                   <div class="meter__top">
                     <div class="qw-eyebrow">The Qawām scale</div>
-                    <span class="ar">بَيْنَ ذَٰلِكَ قَوَامًا</span>
+                    <span class="ar">مقياس القَوَام</span>
                   </div>
                   <div class="meter__labels">
                     <span class="ar is-l">إسراف</span>
@@ -862,9 +861,9 @@
     </div>
 
     <p class="verse-frame__verse">
-      وَالَّذِينَ إِذَا أَنفَقُوا<br/>
+      ﴿ وَالَّذِينَ إِذَا أَنفَقُوا<br/>
       لَمْ يُسْرِفُوا وَلَمْ يَقْتُرُوا<br/>
-      وَكَانَ بَيْنَ ذَٰلِكَ <span class="accent">قَوَامًا</span>
+      وَكَانَ بَيْنَ ذَٰلِكَ <span class="accent">قَوَامًا</span> ﴾
     </p>
 
     <div class="verse-frame__divider">
@@ -944,13 +943,13 @@
         </svg>
       </div>
       <h3>It places the merchant.</h3>
-      <span class="ar">يحدد التاجر</span>
+      <span class="ar">يعرف التاجر ويصنّفه</span>
       <p class="qw-dropcap">A built-in dictionary of GCC merchants assigns the right category. Lulu, Carrefour, Talabat, Petrol stations, ATMs — recognized at the moment the message lands.</p>
     </div>
     <div class="how__step">
       <div class="how__step-num-row"><span class="how__step-num">iii.</span></div>
       <h3>It marks the line.</h3>
-      <span class="ar">يُعلِّم القَوَام</span>
+      <span class="ar">يبيّن موضعك من القَوَام</span>
       <p class="qw-dropcap">Every spend is plotted on the qawām scale. You see — at a glance, in a single horizontal — whether you stand within balance, or have drifted toward excess or restraint.</p>
     </div>
   </div>
@@ -979,7 +978,7 @@
           <div class="phone__screen">
             <div class="phone__status"><span>9:41</span><span></span></div>
             <div class="phone__notch"></div>
-            <div class="phone__folio"><span>FOLIO · 14 · DAILY</span><span class="ar">رمضان ١٤٤٧</span></div>
+            <div class="phone__folio"><span>FOLIO · 14 · DAILY</span><span class="ar">رمضان 1447</span></div>
             <div class="phone__content">
               <div class="ph-head">
                 <div>
@@ -1008,7 +1007,7 @@
                   </div>
                   <div class="ph-hero__rule"></div>
                   <div class="meter">
-                    <div class="meter__top"><div class="qw-eyebrow">The Qawām scale</div><span class="ar">بَيْنَ ذَٰلِكَ قَوَامًا</span></div>
+                    <div class="meter__top"><div class="qw-eyebrow">The Qawām scale</div><span class="ar">مقياس القَوَام</span></div>
                     <div class="meter__labels"><span class="ar is-l">إسراف</span><span class="ar is-c">قَوَام</span><span class="ar is-r">إقتار</span></div>
                     <div class="meter__ticks">
                       <span style="left:0%;height:8px"></span><span style="left:10%;height:4px"></span><span style="left:20%;height:4px"></span><span style="left:30%;height:4px"></span><span style="left:40%;height:4px"></span><span style="left:50%;height:6px"></span><span style="left:60%;height:4px"></span><span style="left:70%;height:4px"></span><span style="left:80%;height:4px"></span><span style="left:90%;height:4px"></span><span style="left:100%;height:8px"></span>
@@ -1055,7 +1054,7 @@
               <div class="ph-body">
                 <div class="ph-save">
                   <div class="eyebrow">Savings · Hajj 1448</div>
-                  <div class="ar">ادخار · حج</div>
+                  <div class="ar">ادخار للحج</div>
                   <div class="ph-save__amt">
                     <span class="big">2,840</span><span class="small">.500</span>
                     <span class="of">of 5,000.000</span>
@@ -1081,7 +1080,7 @@
             </div>
           </div>
         </div>
-        <div class="label">ii · Budgets<span class="ar">حدود</span></div>
+        <div class="label">ii · Budgets<span class="ar">الميزان</span></div>
       </div>
 
       <!-- Onboarding phone -->
@@ -1183,7 +1182,7 @@
       <span class="features__num">03</span>
       <div>
         <h3 class="features__heading">Marks the qawām line</h3>
-        <span class="features__ar">يُعلِّم القَوَام</span>
+        <span class="features__ar">يبيّن موضعك من القَوَام</span>
       </div>
       <p class="features__desc">A single horizontal scale — extravagance · balance · restraint. You always know which side of the line you stand on.</p>
       <div class="features__motif">
@@ -1206,7 +1205,7 @@
       <span class="features__num">05</span>
       <div>
         <h3 class="features__heading">On-device first</h3>
-        <span class="features__ar">محلي أولًا</span>
+        <span class="features__ar">على هاتفك أولًا</span>
       </div>
       <p class="features__desc">Your data stays on your phone unless you turn on the optional encrypted backup, which uses a passphrase only you hold.</p>
       <div class="features__motif">
@@ -1260,13 +1259,13 @@
         <h3 class="privacy__heading">What the app touches</h3>
         <span class="privacy__ar">ما يصل إليه</span>
       </div>
-      <p class="privacy__desc">SMS — only messages from supported bank senders, parsed on-device, and transactions are created only from the senders you switch on; other messages and one-time passwords are never saved. Network — only for optional Google sign-in (Firebase), the optional encrypted backup (Supabase), exchange rates (currency codes only), and notification registration (Firebase Cloud Messaging). Storage — to save your data locally.</p>
+      <p class="privacy__desc">SMS — only messages from supported bank senders, parsed on-device, and transactions are created only from the senders you switch on; other messages and one-time passwords are never saved. Network — only for optional Google sign-in (Firebase), the optional encrypted backup (Supabase), exchange rates (currency codes only), and notification registration (Firebase Cloud Messaging), which the app does on its own each time it starts. Storage — to save your data locally.</p>
     </div>
     <div class="privacy__row">
       <span class="privacy__num">03</span>
       <div>
         <h3 class="privacy__heading">Encrypted cloud backup</h3>
-        <span class="privacy__ar">نسخ مشفّر</span>
+        <span class="privacy__ar">نسخ احتياطي مشفّر</span>
       </div>
       <p class="privacy__desc">Backup is opt-in and needs Google sign-in. When you enable it, a copy of your transactions, categories, budgets, rules and the rest of your ledger is encrypted on-device with AES-256, using a key derived from a passphrase only you know, then uploaded to Supabase. The text of your bank messages is not included: each SMS transaction carries only a one-way fingerprint, used to avoid importing the same message twice after a restore. We cannot read the backup. Only you can decrypt it; if you lose the passphrase, it cannot be restored.</p>
     </div>
@@ -1274,7 +1273,7 @@
       <span class="privacy__num">04</span>
       <div>
         <h3 class="privacy__heading">No ads. No tracking.</h3>
-        <span class="privacy__ar">بدون إعلانات</span>
+        <span class="privacy__ar">بلا إعلانات ولا تتبّع</span>
       </div>
       <p class="privacy__desc">No advertisements, no advertising identifiers, no analytics or crash reporting. Firebase (sign-in, notifications), Supabase (backup) and ExchangeRate-API (rates) only process data for the feature you use. Your information is not sold, shared, or monetized.</p>
     </div>
@@ -1290,7 +1289,7 @@
       <span class="privacy__num">06</span>
       <div>
         <h3 class="privacy__heading">Reach us</h3>
-        <span class="privacy__ar">تواصل</span>
+        <span class="privacy__ar">تواصل معنا</span>
       </div>
       <p class="privacy__desc">Questions, corrections, deletion requests: <a href="mailto:qawama.app@gmail.com">qawama.app@gmail.com</a>.</p>
     </div>
@@ -1300,9 +1299,7 @@
         <h3 class="privacy__heading">The full policy</h3>
         <span class="privacy__ar">السياسة كاملة</span>
       </div>
-      <p class="privacy__desc"
-         data-en='This is a summary. The full policy covers every permission and service in detail: <a href="privacy.html">read the Privacy Policy</a> · <a href="privacy-ar.html" lang="ar">العربية</a>.'
-         data-ar='<span dir="rtl" lang="ar" style="display:block">هذا ملخّص، والسياسة الكاملة تشرح كل إذنٍ وخدمة بالتفصيل: <a href="privacy-ar.html">اقرأ سياسة الخصوصية</a> · <a href="privacy.html" lang="en">English</a>.</span>'>This is a summary. The full policy covers every permission and service in detail: <a href="privacy.html">read the Privacy Policy</a> · <a href="privacy-ar.html" lang="ar">العربية</a>.</p>
+      <p class="privacy__desc">This is a summary. The full policy covers every permission and service in detail: <a href="privacy.html">read the Privacy Policy</a> · <a href="privacy-ar.html" lang="ar">العربية</a>.</p>
     </div>
   </div>
 </section>
@@ -1359,36 +1356,11 @@
   <div class="footer__center">made with consideration · Sultanate of Oman</div>
   <div class="footer__links">
     <a href="#privacy">Privacy</a>
-    <span data-en='<a href="privacy.html">Privacy policy</a>' data-ar='<a href="privacy-ar.html">سياسة الخصوصية</a>'><a href="privacy.html">Privacy policy</a></span>
+    <a href="privacy.html">Privacy policy</a>
     <a href="delete-data.html">Data deletion</a>
     <a href="mailto:qawama.app@gmail.com">Contact</a>
   </div>
 </footer>
 
-<script>
-  // EN/ع toggle — swaps primary script class on <html>
-  // Always-bilingual labels stay visible; long-form prose with data-en/data-ar swaps content.
-  (function () {
-    var html = document.documentElement;
-    var primary = "en";
-
-    function applyProse() {
-      document.querySelectorAll("[data-en][data-ar]").forEach(function (el) {
-        var t = primary === "ar" ? el.getAttribute("data-ar") : el.getAttribute("data-en");
-        if (!t) return;
-        if (t.indexOf("<") !== -1) el.innerHTML = t; else el.textContent = t;
-      });
-    }
-
-    window.toggleScript = function () {
-      primary = primary === "en" ? "ar" : "en";
-      html.setAttribute("data-script", primary);
-      html.setAttribute("lang", primary === "ar" ? "ar" : "en");
-      var btn = document.querySelector(".lang-toggle");
-      if (btn) btn.textContent = primary === "ar" ? "ع · EN" : "EN · ع";
-      applyProse();
-    };
-  })();
-</script>
 </body>
 </html>

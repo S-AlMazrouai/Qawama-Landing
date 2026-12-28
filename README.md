@@ -28,7 +28,7 @@ Single self-contained HTML file with:
 - Embedded CSS (no external stylesheets)
 - Embedded logo (base64 encoded PNG)
 - Google Fonts (Outfit + Amiri)
-- Bilingual support (English / Arabic) with language toggle
+- Separate English and Arabic pages (index.html / index-ar.html, and -ar versions of the policy pages), linked with hreflang
 - Responsive design for mobile and desktop
 - Includes privacy policy section
 

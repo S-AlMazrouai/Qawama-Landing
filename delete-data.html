@@ -6,6 +6,8 @@
 <title>Qawama (قواما) — Data Deletion Policy</title>
 <meta name="description" content="How to delete your Qawama data: delete your account and cloud backup in the app, and clear the data on your phone.">
 <meta name="theme-color" content="#ECE3CC">
+<link rel="alternate" hreflang="en" href="delete-data.html">
+<link rel="alternate" hreflang="ar" href="delete-data-ar.html">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -111,7 +113,6 @@
   .footer__links a { color: var(--muted); border: none; }
   .footer__links a:hover { color: var(--accent); }
 
-  html[data-script="ar"] body { font-family: var(--font-arabic); }
 
   @media (max-width: 880px) {
     .nav { padding: 16px 24px; flex-wrap: wrap; gap: 16px; }
@@ -139,85 +140,56 @@
   </a>
   <div class="nav__links">
     <a class="nav__link" href="index.html#verse"><span class="en">The verse</span><span class="ar">الآية</span></a>
-    <a class="nav__link" href="index.html#how"><span class="en">How it reads</span><span class="ar">كيف</span></a>
+    <a class="nav__link" href="index.html#how"><span class="en">How it reads</span><span class="ar">كيف يقرأ</span></a>
     <a class="nav__link" href="index.html#app"><span class="en">The app</span><span class="ar">التطبيق</span></a>
     <a class="nav__link" href="index.html#privacy"><span class="en">Privacy</span><span class="ar">الخصوصية</span></a>
-    <button class="lang-toggle" onclick="toggleScript()" aria-label="Toggle primary script">EN · ع</button>
-    <a href="delete-data-ar.html" class="nav__link" style="border:none"><span class="en" style="color: var(--accent)">العربية</span></a>
+    <a href="delete-data-ar.html" class="nav__link" hreflang="ar" lang="ar" style="border:none"><span class="en" style="color: var(--accent)">العربية</span></a>
   </div>
 </nav>
 
 <main class="page">
-  <a class="page__back" href="index.html">← <span data-en="Back to home" data-ar="الرجوع للرئيسية">Back to home</span></a>
+  <a class="page__back" href="index.html">← Back to home</a>
 
   <div class="qw-page-header" style="margin-bottom: 24px;">
-    <span>Data deletion · حذف البيانات</span>
+    <span>Data deletion · <span class="ar" lang="ar">حذف البيانات</span></span>
     <span style="color: var(--accent)">policy folio</span>
     <span>Sultanate of Oman</span>
   </div>
 
   <div class="page__title-row">
-    <h1 class="page__title">Data <em>deletion</em><span class="ar">سياسة حذف البيانات</span></h1>
-    <div class="page__meta" data-en="Last updated · December 2026" data-ar="آخر تحديث · ديسمبر 2026">Last updated · December 2026</div>
+    <h1 class="page__title">Data <em>deletion</em><span class="ar" lang="ar">سياسة حذف البيانات</span></h1>
+    <div class="page__meta">Last updated · December 2026</div>
   </div>
 
-  <p data-en='Qawama keeps your transactions on your phone. The only copy that ever reaches a server is the optional encrypted cloud backup. This page explains how to delete each. The full details are in the <a href="privacy.html">Privacy Policy</a>.'
-     data-ar='يحفظ قواما معاملاتك على هاتفك، ولا تصل إلى أي خادم إلا النسخةُ الاحتياطية السحابية المشفّرة الاختيارية. توضح هذه الصفحة كيف تحذف كلاً منهما. والتفاصيل الكاملة في <a href="privacy-ar.html">سياسة الخصوصية</a>.'>Qawama keeps your transactions on your phone. The only copy that ever reaches a server is the optional encrypted cloud backup. This page explains how to delete each. The full details are in the <a href="privacy.html">Privacy Policy</a>.</p>
+  <p>Qawama keeps your transactions on your phone. The only copy that ever reaches a server is the optional encrypted cloud backup. This page explains how to delete each. The full details are in the <a href="privacy.html">Privacy Policy</a>.</p>
+  <p><strong>To delete everything:</strong> first delete your account and backup in the app, then uninstall the app, then delete any files you exported or shared.</p>
 
-  <h3>
-    <span data-en="Delete your account and cloud backup" data-ar="حذف حسابك ونسختك السحابية">Delete your account and cloud backup</span>
-    <span class="ar">الحساب والنسخة</span>
-  </h3>
-  <p data-en='While signed in, open Settings, scroll to Danger zone and tap <strong>Delete account and backup</strong>. After you confirm (Google may ask you to choose your account again), the app:'
-     data-ar='وأنت مسجّل الدخول، افتح الإعدادات وانزل إلى «منطقة الخطر» واضغط <strong>حذف الحساب والنسخة الاحتياطية</strong>. وبعد تأكيدك (قد تطلب منك جوجل اختيار حسابك مرةً أخرى)، يقوم التطبيق بما يلي:'>While signed in, open Settings, scroll to Danger zone and tap <strong>Delete account and backup</strong>. After you confirm (Google may ask you to choose your account again), the app:</p>
+  <h3>Delete your account and cloud backup</h3>
+  <p>While signed in, open Settings, scroll to Danger zone and tap <strong>Delete account and backup</strong>. After you confirm (Google may ask you to choose your account again), the app:</p>
   <ul>
-  <li data-en='deletes your encrypted cloud backup from Supabase;'
-     data-ar='يحذف نسختك الاحتياطية السحابية المشفّرة من Supabase؛'>deletes your encrypted cloud backup from Supabase;</li>
-  <li data-en='then deletes your Qawama account: the Firebase sign-in record with your name, email and user ID;'
-     data-ar='ثم يحذف حسابك في قواما: سجلّ تسجيل الدخول في Firebase الذي يحمل اسمك وبريدك ومعرّف المستخدم؛'>then deletes your Qawama account: the Firebase sign-in record with your name, email and user ID;</li>
-  <li data-en='and signs you out.'
-     data-ar='ثم يسجّل خروجك.'>and signs you out.</li>
+    <li>deletes your encrypted cloud backup from Supabase;</li>
+    <li>then deletes your Qawama account: your Firebase account details, that is your name, email and user ID;</li>
+    <li>and signs you out.</li>
   </ul>
-  <p data-en='<strong>The data on your phone stays</strong> (see below to erase it). If the backup cannot be deleted, your account is kept and nothing else changes; if the backup is deleted but the account is not, run it again to finish.'
-     data-ar='<strong>وتبقى البيانات التي على هاتفك</strong> (انظر أدناه لمحوها). وإن تعذّر حذف النسخة يبقى حسابك ولا يتغيّر شيء آخر، وإن حُذفت النسخة دون الحساب فأعد المحاولة لإكمال الحذف.'><strong>The data on your phone stays</strong> (see below to erase it). If the backup cannot be deleted, your account is kept and nothing else changes; if the backup is deleted but the account is not, run it again to finish.</p>
-  <p data-en='If you no longer have the app, or the button does not work, email <a href="mailto:qawama.app@gmail.com">qawama.app@gmail.com</a> from the Google account you signed in with, and we will delete both within 30 days.'
-     data-ar='وإن لم يعد التطبيق لديك، أو لم يعمل الزر، فراسلنا على <a href="mailto:qawama.app@gmail.com">qawama.app@gmail.com</a> من حساب جوجل الذي سجّلت به الدخول، وسنحذف الاثنين خلال ٣٠ يوماً.'>If you no longer have the app, or the button does not work, email <a href="mailto:qawama.app@gmail.com">qawama.app@gmail.com</a> from the Google account you signed in with, and we will delete both within 30 days.</p>
-  <p data-en='Signing out alone does not delete anything.'
-     data-ar='ولا يحذف تسجيلُ الخروج وحده شيئاً.'>Signing out alone does not delete anything.</p>
+  <p><strong>The data on your phone stays</strong> (see below to erase it). If the backup cannot be deleted, your account is kept and nothing else changes. If the backup is deleted but the account is not, run it again to finish.</p>
+  <p>If you no longer have the app, or the button does not work, email <a href="mailto:qawama.app@gmail.com">qawama.app@gmail.com</a> from the Google account you signed in with, and we will delete both your account and your backup within 30 days.</p>
+  <p>Signing out alone does not delete anything.</p>
 
-  <h3>
-    <span data-en="Delete the data on your phone" data-ar="حذف البيانات من هاتفك">Delete the data on your phone</span>
-    <span class="ar">على هاتفك</span>
-  </h3>
+  <h3>Delete the data on your phone</h3>
   <ul>
-  <li data-en='Single transactions: delete them in the app. They move to Settings &gt; Deleted transactions, where you can remove them for good.'
-     data-ar='معاملة واحدة: احذفها من التطبيق، فتنتقل إلى الإعدادات &gt; المعاملات المحذوفة، ومنها تحذفها نهائياً.'>Single transactions: delete them in the app. They move to Settings &gt; Deleted transactions, where you can remove them for good.</li>
-  <li data-en='Everything: uninstall Qawama, or clear its storage in Android settings (Apps &gt; Qawama &gt; Storage &gt; Clear storage). This permanently removes the database and settings. There is no separate “delete all” button in the app yet.'
-     data-ar='كل شيء: أزِل تثبيت قواما، أو امسح بياناته من إعدادات أندرويد (التطبيقات &gt; قواما &gt; التخزين &gt; مسح التخزين). يحذف ذلك قاعدة البيانات والإعدادات نهائياً. ولا يوجد في التطبيق بعدُ زرٌّ منفصل لحذف كل شيء.'>Everything: uninstall Qawama, or clear its storage in Android settings (Apps &gt; Qawama &gt; Storage &gt; Clear storage). This permanently removes the database and settings. There is no separate “delete all” button in the app yet.</li>
+    <li>Single transactions: delete them in the app. They move to Settings &gt; Deleted transactions, where you can remove them for good.</li>
+    <li>Everything: uninstall Qawama, or clear its storage in Android settings (Apps &gt; Qawama &gt; Storage &gt; Clear storage). This permanently removes the database and settings. There is no separate “delete all” button in the app yet.</li>
   </ul>
 
-  <h3>
-    <span data-en="Google sign-in" data-ar="تسجيل الدخول بحساب جوجل">Google sign-in</span>
-    <span class="ar">تسجيل الدخول</span>
-  </h3>
-  <p data-en='Sign out in Settings. Signing out keeps your account and backup. You can also remove Qawama’s access to your Google account at myaccount.google.com &gt; Security &gt; Third-party apps.'
-     data-ar='سجّل الخروج من الإعدادات، ويبقى حسابك ونسختك. ويمكنك أيضاً إلغاء وصول قواما إلى حسابك من إعدادات حساب جوجل (myaccount.google.com)، في قسم الأمان، ضمن التطبيقات التابعة لجهات خارجية.'>Sign out in Settings. Signing out keeps your account and backup. You can also remove Qawama’s access to your Google account at myaccount.google.com &gt; Security &gt; Third-party apps.</p>
+  <h3>Google sign-in</h3>
+  <p>Sign out in Settings. Signing out keeps your account and backup. You can also remove Qawama’s access to your Google account at myaccount.google.com &gt; Security &gt; Third-party apps.</p>
 
-  <h3>
-    <span data-en="Data retention" data-ar="الاحتفاظ بالبيانات">Data retention</span>
-    <span class="ar">الاحتفاظ</span>
-  </h3>
-  <p data-en='We hold no copy of your transactions other than the encrypted cloud backup, if you made one. It stays until you delete it: at once with Delete account and backup, or within 30 days of an email request.'
-     data-ar='لا نحتفظ بأي نسخة من معاملاتك سوى النسخة الاحتياطية السحابية المشفّرة إن أنشأتها، وتبقى حتى تحذفها: فوراً عبر «حذف الحساب والنسخة الاحتياطية»، أو خلال ٣٠ يوماً من طلبك بالبريد.'>We hold no copy of your transactions other than the encrypted cloud backup, if you made one. It stays until you delete it: at once with Delete account and backup, or within 30 days of an email request.</p>
-  <p data-en='Local backup files and CSV or PDF exports go only where you send them. We cannot reach them, so delete them wherever you saved or shared them.'
-     data-ar='أما ملفات النسخ الاحتياطي المحلية وملفات التصدير بصيغة CSV أو PDF فلا تذهب إلا حيث ترسلها، ولا نستطيع الوصول إليها، فاحذفها من حيث حفظتها أو شاركتها.'>Local backup files and CSV or PDF exports go only where you send them. We cannot reach them, so delete them wherever you saved or shared them.</p>
+  <h3>Data retention</h3>
+  <p>We hold no copy of your transactions other than the encrypted cloud backup, if you made one. It stays until you delete it: at once with Delete account and backup, or within 30 days of an email request.</p>
+  <p>Local backup files and CSV or PDF exports go only where you send them. We cannot reach them, so delete them wherever you saved or shared them.</p>
 
-  <h3>
-    <span data-en="Reach us" data-ar="تواصل">Reach us</span>
-    <span class="ar">تواصل</span>
-  </h3>
-  <p data-en='For deletion requests or any other questions, email <a href="mailto:qawama.app@gmail.com">qawama.app@gmail.com</a>.'
-     data-ar='لأي طلبات حذف بيانات أو استفسارات، راسلنا على <a href="mailto:qawama.app@gmail.com">qawama.app@gmail.com</a>.'>For deletion requests or any other questions, email <a href="mailto:qawama.app@gmail.com">qawama.app@gmail.com</a>.</p>
+  <h3>Reach us</h3>
+  <p>For deletion requests or any other questions, email <a href="mailto:qawama.app@gmail.com">qawama.app@gmail.com</a>.</p>
 </main>
 
 <footer class="footer">
@@ -237,26 +209,5 @@
   </div>
 </footer>
 
-<script>
-  (function () {
-    var html = document.documentElement;
-    var primary = "en";
-    function applyProse() {
-      document.querySelectorAll("[data-en][data-ar]").forEach(function (el) {
-        var t = primary === "ar" ? el.getAttribute("data-ar") : el.getAttribute("data-en");
-        if (!t) return;
-        if (t.indexOf("<") !== -1) el.innerHTML = t; else el.textContent = t;
-      });
-    }
-    window.toggleScript = function () {
-      primary = primary === "en" ? "ar" : "en";
-      html.setAttribute("data-script", primary);
-      html.setAttribute("lang", primary === "ar" ? "ar" : "en");
-      var btn = document.querySelector(".lang-toggle");
-      if (btn) btn.textContent = primary === "ar" ? "ع · EN" : "EN · ع";
-      applyProse();
-    };
-  })();
-</script>
 </body>
 </html>

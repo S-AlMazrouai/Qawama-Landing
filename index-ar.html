@@ -1,0 +1,1227 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="alternate" hreflang="ar" href="index-ar.html">
+<link rel="alternate" hreflang="en" href="index.html">
+<link rel="alternate" hreflang="x-default" href="index.html">
+<title>قواما — ميزانيتك بلا إسراف ولا إقتار</title>
+<meta name="description" content="قواما تطبيق ميزانية لأندرويد، مصمَّم لعُمان والخليج، يقوم على مبدأ قرآني: الإنفاق بلا إسراف ولا إقتار. يقرأ رسائل بنكك على هاتفك، ويصنّف معاملاتك، ويبيّن موضع إنفاقك من حدودك الشهرية.">
+<meta name="theme-color" content="#ECE3CC">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_OM">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:site_name" content="قواما">
+<meta property="og:title" content="قواما — ميزانيتك بلا إسراف ولا إقتار">
+<meta property="og:description" content="تطبيق ميزانية لأندرويد يقرأ رسائل بنكك على هاتفك، ويصنّف معاملاتك، ويبيّن موضع إنفاقك من حدودك الشهرية. لا يرفع نص رسائلك أبداً.">
+<meta property="og:url" content="https://s-almazrouai.github.io/Qawama-Landing/index-ar.html">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="قواما — ميزانيتك بلا إسراف ولا إقتار">
+<meta name="twitter:description" content="تطبيق ميزانية لأندرويد يقرأ رسائل بنكك على هاتفك، ويصنّف معاملاتك، ويبيّن موضع إنفاقك من حدودك الشهرية.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400;1,700&family=Newsreader:ital,wght@0,400;0,500;0,600;1,400;1,500&family=IBM+Plex+Sans:wght@300;400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill='none' stroke='%23B8552E' stroke-width='2' stroke-linejoin='miter' d='M32 0 L37.6 18.6 L55 9.4 L45.8 26.4 L64 32 L45.8 37.6 L55 54.6 L37.6 45.4 L32 64 L26.4 45.4 L9 54.6 L18.2 37.6 L0 32 L18.2 26.4 L9 9.4 L26.4 18.6 Z'/%3E%3C/svg%3E">
+
+<style>
+  /* =========================================================
+     DESIGN TOKENS — Suhuf direction
+     ========================================================= */
+  :root {
+    --bg:        #ECE3CC;
+    --bg-2:      #E3D9BD;
+    --surface:   #F3ECD8;
+    --surface-2: #EBE1C4;
+    --ink:       #1A2540;
+    --ink-2:     #2C3957;
+    --ink-3:     #4A5475;
+    --muted:     #7A7560;
+    --rule:      #C4B896;
+    --rule-2:    #D3C9AA;
+    --accent:    #B8552E;
+    --gold:      #A07C3E;
+    --pos:       #3F6B53;
+    --neg:       #8A3A2A;
+
+    --font-display: "Amiri", "Newsreader", serif;
+    --font-body:    "Newsreader", "IBM Plex Serif", Georgia, serif;
+    --font-sans:    "IBM Plex Sans", system-ui, sans-serif;
+    --font-arabic:  "Amiri", "IBM Plex Sans Arabic", serif;
+    --font-mono:    "IBM Plex Mono", ui-monospace, monospace;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  img, svg { display: block; max-width: 100%; }
+  a { color: inherit; text-decoration: none; }
+  button { font: inherit; cursor: pointer; }
+
+  /* =========================================================
+     TYPE CLASSES
+     ========================================================= */
+  .qw-display { font-family: var(--font-display); font-weight: 500; line-height: 1.08; letter-spacing: -0.005em; }
+  .qw-arabic  { font-family: var(--font-arabic); direction: rtl; font-weight: 400; }
+  .qw-eyebrow {
+    font-family: var(--font-sans); font-size: 10px; letter-spacing: 0.22em;
+    text-transform: uppercase; color: var(--muted); font-weight: 500;
+  }
+  .qw-margin {
+    font-family: var(--font-display); font-style: italic; font-size: 12px;
+    color: var(--gold); letter-spacing: 0.01em;
+  }
+  .qw-num {
+    font-variant-numeric: tabular-nums oldstyle-nums;
+    font-feature-settings: "tnum", "onum";
+    font-family: var(--font-display);
+  }
+  .qw-num-lining {
+    font-variant-numeric: tabular-nums lining-nums;
+    font-feature-settings: "tnum", "lnum";
+    font-family: var(--font-mono);
+  }
+  .qw-page-header {
+    display: flex; justify-content: space-between; align-items: baseline;
+    padding-bottom: 8px; font-family: var(--font-sans); font-size: 10px;
+    letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted);
+  }
+  .qw-page-header .ar {
+    text-transform: none; letter-spacing: 0; font-style: italic;
+    font-family: var(--font-arabic); color: var(--gold); font-size: 13px;
+  }
+
+  /* =========================================================
+     LAYOUT — container
+     ========================================================= */
+  .wrap { max-width: 1280px; margin: 0 auto; padding: 0 64px; }
+
+  /* =========================================================
+     NAV
+     ========================================================= */
+  .nav {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 20px 64px; border-bottom: 1px solid var(--rule);
+    max-width: 1280px; margin: 0 auto;
+  }
+  .nav__brand { display: flex; align-items: center; gap: 12px; }
+  .nav__brand .mark { color: var(--accent); }
+  .nav__brand .word { font-family: var(--font-display); font-size: 22px; color: var(--ink); letter-spacing: -0.005em; font-weight: 500; }
+  .nav__brand .word-ar { font-family: var(--font-arabic); font-size: 22px; color: var(--accent); }
+  .nav__links { display: flex; gap: 36px; align-items: center; }
+  .nav__link { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+  .nav__link .en { font-family: var(--font-display); font-size: 14px; color: var(--ink-2); font-weight: 500; }
+  .nav__link .ar { font-family: var(--font-arabic); font-size: 11px; color: var(--gold); font-style: italic; }
+  .nav__link:hover .en { color: var(--accent); }
+  .lang-toggle { text-decoration: none; border: none;
+    background: transparent; border: none; padding: 6px 8px; color: var(--accent);
+    font-family: var(--font-sans); font-size: 10px; letter-spacing: 0.22em; text-transform: uppercase; font-weight: 600;
+  }
+  .lang-toggle:hover { color: var(--ink); }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    padding: 14px 26px; border: 1px solid var(--ink); background: var(--ink); color: var(--bg);
+    font-family: var(--font-sans); font-size: 11px; font-weight: 600;
+    letter-spacing: 0.18em; text-transform: uppercase; border-radius: 0; transition: background .15s, color .15s, border-color .15s;
+  }
+  .btn:hover { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+  .btn--outline {
+    background: transparent; border: 1px solid var(--accent); color: var(--accent);
+  }
+  .btn--outline:hover { background: var(--accent); color: var(--bg); }
+  .btn--lg { padding: 18px 36px; font-size: 12px; }
+  .btn--sm { padding: 10px 22px; font-size: 11px; }
+
+  /* =========================================================
+     HERO — folio i
+     ========================================================= */
+  .hero { position: relative; padding: 72px 64px 80px; border-bottom: 1px solid var(--rule); overflow: hidden; max-width: 1280px; margin: 0 auto; }
+  .hero__deco {
+    position: absolute; right: -180px; top: -80px; pointer-events: none;
+    color: var(--accent); opacity: 0.063; /* ~ 0.18 * 0.35 (whisper) */
+  }
+  .hero__folio { position: absolute; left: 64px; right: 64px; top: 24px; }
+  .hero__grid { display: grid; grid-template-columns: 1.5fr 1fr; gap: 64px; align-items: center; position: relative; margin-top: 48px; }
+  .hero__eyebrow { margin-bottom: 28px; color: var(--accent); }
+  .hero__verse {
+    font-family: var(--font-arabic); font-size: 56px; line-height: 1.45;
+    color: var(--ink); margin: 0 0 4px; font-weight: 400; direction: rtl;
+  }
+  .hero__verse .accent { color: var(--accent); }
+  .hero__ref { font-family: var(--font-sans); font-size: 10px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--muted); margin: 0 0 20px; font-weight: 500; }
+  .hero__gloss {
+    font-family: var(--font-display); font-style: italic; font-size: 32px; line-height: 1.2;
+    color: var(--ink-2); margin: 0 0 36px; max-width: 520px; font-weight: 500;
+  }
+  .hero__body {
+    font-family: var(--font-body); font-size: 18px; line-height: 1.65;
+    color: var(--ink-2); max-width: 540px; margin: 0 0 36px;
+  }
+  .hero__body em { color: var(--ink); font-style: italic; }
+  .hero__ctas { display: flex; gap: 12px; margin-bottom: 40px; flex-wrap: wrap; }
+  .hero__spec { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; padding-top: 24px; border-top: 1px solid var(--rule); }
+  .hero__spec .k { font-family: var(--font-sans); font-size: 9px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
+  .hero__spec .v { font-family: var(--font-display); font-size: 14px; color: var(--ink); font-weight: 500; margin-top: 4px; }
+  .hero__spec .ar { font-family: var(--font-arabic); font-size: 11px; color: var(--gold); margin-top: 2px; }
+  .hero__phone-wrap { display: flex; justify-content: center; align-items: center; position: relative; }
+  .hero__phone-wrap .margin-note { position: absolute; top: -28px; right: 0; }
+  .hero__phone-wrap .phone { transform: scale(0.78); transform-origin: center; }
+
+  /* =========================================================
+     VERSE FOLIO — folio ii
+     ========================================================= */
+  .verse-folio { padding: 96px 64px; background: var(--surface-2); border-bottom: 1px solid var(--rule); position: relative; overflow: hidden; }
+  .verse-folio__deco { position: absolute; inset: 0; pointer-events: none; color: var(--accent); opacity: 0.112; }
+  .verse-folio__page-header { max-width: 1152px; margin: 0 auto 64px; }
+  .verse-frame {
+    max-width: 920px; margin: 0 auto; position: relative;
+    padding: 92px 80px 88px; border: 1px double var(--accent); background: var(--bg);
+  }
+  .verse-frame::before {
+    content: ""; position: absolute; inset: 14px; border: 1px solid var(--accent);
+    opacity: 0.35; pointer-events: none;
+  }
+  .verse-frame__corner { position: absolute; }
+  .verse-frame__corner.tl { top: -1px; left: -1px; }
+  .verse-frame__corner.tr { top: -1px; right: -1px; transform: scaleX(-1); }
+  .verse-frame__corner.bl { bottom: -1px; left: -1px; transform: scaleY(-1); }
+  .verse-frame__corner.br { bottom: -1px; right: -1px; transform: scale(-1,-1); }
+
+  .verse-frame__head { display: flex; flex-direction: column; align-items: center; margin-bottom: 44px; }
+  .verse-frame__head .label { margin-top: 16px; color: var(--accent); font-size: 11px; font-family: var(--font-sans); letter-spacing: 0.22em; text-transform: uppercase; font-weight: 500; }
+  .verse-frame__head .ar { font-family: var(--font-arabic); font-size: 16px; color: var(--gold); margin-top: 6px; font-style: italic; }
+  .verse-frame__verse {
+    font-family: var(--font-arabic); font-size: 56px; line-height: 1.95; text-align: center;
+    color: var(--ink); margin: 0 0 36px; font-weight: 400; direction: rtl;
+  }
+  .verse-frame__verse .accent { color: var(--accent); }
+  .verse-frame__divider { display: flex; justify-content: center; margin-bottom: 32px; }
+  .verse-frame__translation {
+    font-family: var(--font-display); font-style: italic; font-size: 22px; line-height: 1.7;
+    color: var(--ink-2); text-align: center; margin: 0 auto 32px; max-width: 640px; font-weight: 500;
+  }
+  .verse-gloss { display: grid; grid-template-columns: 1fr 1px 1fr 1px 1fr; gap: 24px; margin-top: 40px; padding-top: 32px; border-top: 1px solid var(--rule); }
+  .verse-gloss__sep { background: var(--rule); }
+  .verse-gloss__col { text-align: center; }
+  .verse-gloss__col .ar { font-family: var(--font-arabic); font-size: 32px; color: var(--ink); margin-bottom: 8px; }
+  .verse-gloss__col .ar.is-center { color: var(--accent); }
+  .verse-gloss__col .lat { font-family: var(--font-sans); font-size: 10px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--muted); font-weight: 500; margin-bottom: 8px; }
+  .verse-gloss__col .lat.is-center { color: var(--accent); }
+  .verse-gloss__col p { font-family: var(--font-display); font-style: italic; font-size: 13px; line-height: 1.6; color: var(--ink-2); margin: 0; }
+
+  /* =========================================================
+     HOW IT READS — folio iii
+     ========================================================= */
+  .how { padding: 96px 64px; border-bottom: 1px solid var(--rule); position: relative; overflow: hidden; max-width: 1280px; margin: 0 auto; }
+  .how__deco { position: absolute; left: -120px; bottom: -120px; pointer-events: none; color: var(--gold); opacity: 0.049; }
+  .how__title-row { display: grid; grid-template-columns: 0.4fr 2fr; gap: 64px; margin-bottom: 48px; align-items: baseline; }
+  .how__title { font-family: var(--font-display); font-size: 56px; color: var(--ink); margin: 0; letter-spacing: -0.015em; font-weight: 500; line-height: 1.05; }
+  .how__steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+  .how__step { padding: 40px 32px; position: relative; }
+  .how__step + .how__step { border-left: 1px solid var(--rule); }
+  .how__step-num-row { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 24px; }
+  .how__step-num { font-family: var(--font-display); font-size: 44px; color: var(--accent); font-style: italic; line-height: 1; font-weight: 400; }
+  .how__step h3 { font-family: var(--font-display); font-size: 24px; color: var(--ink); margin: 0 0 6px; font-weight: 600; letter-spacing: -0.005em; }
+  .how__step .ar { font-family: var(--font-arabic); font-size: 18px; color: var(--accent); margin-bottom: 18px; font-style: italic; display: block; }
+  .how__step p { font-family: var(--font-body); font-size: 14px; line-height: 1.65; color: var(--ink-2); margin: 0; }
+  .qw-dropcap::first-letter {
+    font-family: var(--font-display); font-weight: 600; font-size: 4.2em; line-height: 0.85;
+    float: left; margin: 0.06em 0.08em 0 0; color: var(--accent);
+  }
+
+  /* =========================================================
+     APP — folio iv
+     ========================================================= */
+  .app { padding: 96px 64px; border-bottom: 1px solid var(--rule); background: var(--surface-2); }
+  .app__inner { max-width: 1152px; margin: 0 auto; }
+  .app__intro { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: baseline; margin-bottom: 64px; }
+  .app__intro h2 { font-family: var(--font-display); font-size: 52px; color: var(--ink); margin: 0; letter-spacing: -0.015em; font-weight: 500; line-height: 1.05; }
+  .app__intro p { font-family: var(--font-body); font-size: 17px; line-height: 1.6; color: var(--ink-2); margin: 0; }
+  .app__gallery { display: flex; justify-content: center; gap: 48px; flex-wrap: wrap; align-items: flex-start; }
+  .app__gallery-item { display: flex; flex-direction: column; align-items: center; gap: 24px; }
+  .app__gallery-item .phone { transform: scale(0.7); transform-origin: top center; margin-bottom: -253px; }
+  .app__gallery-item .label { text-align: center; font-family: var(--font-sans); font-size: 10px; color: var(--accent); letter-spacing: 0.22em; text-transform: uppercase; font-weight: 600; }
+  .app__gallery-item .ar { display: block; font-family: var(--font-arabic); font-size: 14px; color: var(--gold); margin-top: 4px; font-style: italic; }
+
+  /* =========================================================
+     FEATURES — folio v (six entries)
+     ========================================================= */
+  .features { padding: 96px 64px; border-bottom: 1px solid var(--rule); max-width: 1280px; margin: 0 auto; }
+  .features__title-row { display: grid; grid-template-columns: 0.4fr 2fr; gap: 64px; margin-bottom: 56px; align-items: baseline; }
+  .features__title { font-family: var(--font-display); font-size: 52px; color: var(--ink); margin: 0; letter-spacing: -0.015em; font-weight: 500; line-height: 1.05; }
+  .features__title em { color: var(--accent); font-style: italic; }
+  .features__list { border-top: 1px solid var(--rule); }
+  .features__row {
+    display: grid; grid-template-columns: 60px 1.4fr 2fr 60px; gap: 24px;
+    padding: 32px 0; border-bottom: 1px solid var(--rule); align-items: baseline;
+  }
+  .features__num { font-family: var(--font-display); font-size: 28px; color: var(--accent); font-style: italic; font-weight: 400; line-height: 1; font-variant-numeric: oldstyle-nums; font-feature-settings: "onum"; }
+  .features__heading { font-family: var(--font-display); font-size: 26px; color: var(--ink); margin: 0; font-weight: 600; letter-spacing: -0.005em; }
+  .features__ar { font-family: var(--font-arabic); font-size: 18px; color: var(--accent); margin-top: 6px; font-style: italic; display: block; }
+  .features__desc { font-family: var(--font-body); font-size: 16px; line-height: 1.65; color: var(--ink-2); margin: 0; }
+  .features__motif { display: flex; justify-content: flex-end; }
+
+  /* =========================================================
+     PRIVACY (slim folio)
+     ========================================================= */
+  .privacy { padding: 96px 64px; border-bottom: 1px solid var(--rule); max-width: 1280px; margin: 0 auto; }
+  .privacy__title-row { display: grid; grid-template-columns: 0.4fr 2fr; gap: 64px; margin-bottom: 56px; align-items: baseline; }
+  .privacy__title { font-family: var(--font-display); font-size: 48px; color: var(--ink); margin: 0; letter-spacing: -0.015em; font-weight: 500; line-height: 1.05; }
+  .privacy__title em { color: var(--accent); font-style: italic; }
+  .privacy__list { border-top: 1px solid var(--rule); }
+  .privacy__row {
+    display: grid; grid-template-columns: 60px 1.4fr 2fr; gap: 24px;
+    padding: 28px 0; border-bottom: 1px solid var(--rule); align-items: baseline;
+  }
+  .privacy__num { font-family: var(--font-display); font-size: 24px; color: var(--accent); font-style: italic; font-weight: 400; line-height: 1; font-variant-numeric: oldstyle-nums; font-feature-settings: "onum"; }
+  .privacy__heading { font-family: var(--font-display); font-size: 22px; color: var(--ink); margin: 0; font-weight: 600; letter-spacing: -0.005em; }
+  .privacy__ar { font-family: var(--font-arabic); font-size: 16px; color: var(--accent); margin-top: 6px; font-style: italic; display: block; }
+  .privacy__desc { font-family: var(--font-body); font-size: 15px; line-height: 1.65; color: var(--ink-2); margin: 0; }
+  .privacy__desc a { color: var(--accent); border-bottom: 1px solid var(--rule); }
+  .privacy__desc a:hover { border-color: var(--accent); }
+
+  /* =========================================================
+     COLOPHON / CTA
+     ========================================================= */
+  .colophon { padding: 120px 64px; text-align: center; border-bottom: 1px solid var(--rule); background: var(--surface); }
+  .colophon__mark { display: flex; justify-content: center; }
+  .colophon__divider { display: flex; justify-content: center; margin-top: 8px; }
+  .colophon__title { font-family: var(--font-display); font-size: 64px; color: var(--ink); margin: 32px auto 16px; letter-spacing: -0.02em; font-weight: 500; max-width: 800px; line-height: 1.05; }
+  .colophon__title em { color: var(--accent); font-style: italic; }
+  .colophon__tag { font-family: var(--font-arabic); font-size: 28px; color: var(--gold); margin: 0 0 40px; font-style: italic; }
+  .colophon__ctas { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+
+  /* =========================================================
+     FOOTER
+     ========================================================= */
+  .footer {
+    padding: 32px 64px; display: grid; grid-template-columns: 1fr auto 1fr;
+    gap: 32px; align-items: center; max-width: 1280px; margin: 0 auto;
+  }
+  .footer__brand { display: flex; align-items: center; gap: 10px; }
+  .footer__brand .word { font-family: var(--font-display); font-size: 13px; color: var(--ink-2); }
+  .footer__brand .ar { font-family: var(--font-arabic); font-size: 14px; color: var(--gold); font-style: italic; }
+  .footer__center { font-family: var(--font-display); font-style: italic; font-size: 12px; color: var(--gold); text-align: center; }
+  .footer__links { display: flex; gap: 20px; font-size: 12px; color: var(--muted); justify-content: flex-end; font-family: var(--font-sans); }
+  .footer__links a { color: var(--muted); }
+  .footer__links a:hover { color: var(--accent); }
+
+  /* =========================================================
+     PHONE MOCK — shared chrome
+     ========================================================= */
+  .phone {
+    width: 390px; height: 760px; border-radius: 44px; padding: 8px;
+    background: var(--ink); position: relative;
+    box-shadow: 0 30px 80px -30px rgba(0,0,0,0.45), 0 0 0 1px var(--rule);
+    flex-shrink: 0;
+  }
+  .phone__screen {
+    width: 100%; height: 100%; border-radius: 36px; overflow: hidden;
+    background: var(--bg); position: relative;
+    display: flex; flex-direction: column;
+  }
+  .phone__status {
+    position: absolute; top: 0; left: 0; right: 0; height: 36px;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 24px; font-size: 12px; font-weight: 600; color: var(--ink);
+    z-index: 20; font-family: var(--font-mono);
+  }
+  .phone__notch {
+    position: absolute; top: 8px; left: 50%; transform: translateX(-50%);
+    width: 90px; height: 24px; background: var(--ink); border-radius: 999px;
+  }
+  .phone__folio {
+    position: absolute; top: 38px; left: 0; right: 0; height: 20px;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 22px; font-family: var(--font-sans); font-size: 9px;
+    letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); z-index: 5;
+  }
+  .phone__folio .ar {
+    letter-spacing: 0; font-size: 12px; color: var(--gold);
+    font-family: var(--font-arabic); text-transform: none; font-style: italic;
+  }
+  .phone__content {
+    position: absolute; top: 58px; left: 0; right: 0; bottom: 0;
+    overflow: hidden; display: flex; flex-direction: column;
+  }
+
+  /* Phone header (in-app) */
+  .ph-head { padding: 12px 22px 14px; border-bottom: 1px solid var(--rule);
+             display: flex; justify-content: space-between; align-items: baseline; }
+  .ph-head__title { display: flex; align-items: baseline; gap: 10px; margin-top: 4px; }
+  .ph-head__title .en { font-family: var(--font-display); font-size: 24px; color: var(--ink); font-weight: 500; }
+  .ph-head__title .ar { font-family: var(--font-arabic); font-size: 20px; color: var(--accent); }
+  .ph-head__badge {
+    width: 36px; height: 36px; border: 1px solid var(--rule);
+    display: grid; place-items: center; background: var(--surface);
+  }
+
+  .ph-body { flex: 1; overflow: hidden; padding: 16px 18px 78px; }
+
+  /* Hero card on dashboard */
+  .ph-hero { position: relative; padding: 16px 14px; background: var(--surface); border: 1px solid var(--rule); }
+  .ph-hero__top { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 10px; }
+  .ph-hero__amt { display: flex; align-items: baseline; gap: 4px; margin-top: 2px; }
+  .ph-hero__amt .big { font-family: var(--font-display); font-variant-numeric: tabular-nums oldstyle-nums; font-feature-settings: "tnum","onum"; font-size: 34px; color: var(--ink); line-height: 1; }
+  .ph-hero__amt .small { font-family: var(--font-display); font-variant-numeric: tabular-nums oldstyle-nums; font-feature-settings: "tnum","onum"; font-size: 20px; color: var(--ink-2); line-height: 1; }
+  .ph-hero__amt .cur { font-family: var(--font-sans); font-size: 9px; color: var(--muted); letter-spacing: 0.22em; text-transform: uppercase; margin-left: 4px; font-weight: 500; }
+  .ph-hero__right { text-align: right; }
+  .ph-hero__right .of { font-family: var(--font-sans); font-size: 9px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
+  .ph-hero__right .lim { font-family: var(--font-display); font-variant-numeric: tabular-nums oldstyle-nums; font-feature-settings: "tnum","onum"; font-size: 13px; color: var(--muted); margin-top: 3px; line-height: 1; }
+  .ph-hero__right .rem { font-family: var(--font-display); font-style: italic; font-size: 11px; color: var(--gold); margin-top: 4px; }
+  .ph-hero__rule { height: 1px; background: var(--rule-2); margin: 8px 0 12px; }
+  .ph-verdict {
+    margin-top: 16px; padding: 9px 12px; background: var(--bg); border: 1px solid var(--accent);
+    display: flex; align-items: center; gap: 10px;
+  }
+  .ph-verdict .txt { font-family: var(--font-display); font-style: italic; font-size: 12px; line-height: 1.4; color: var(--ink); }
+
+  /* Qawam meter */
+  .meter { position: relative; }
+  .meter__top { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 10px; }
+  .meter__top .ar { font-family: var(--font-arabic); font-size: 12px; color: var(--gold); font-style: italic; }
+  .meter__labels { display: grid; grid-template-columns: 1fr 1fr 1fr; margin-bottom: 4px; direction: ltr; }
+  .meter__labels .ar { font-family: var(--font-arabic); font-size: 15px; color: var(--ink-2); }
+  .meter__labels .ar.is-c { color: var(--accent); text-align: center; font-weight: 700; font-size: 17px; }
+  .meter__labels .ar.is-l { text-align: left; }
+  .meter__labels .ar.is-r { text-align: right; }
+  .meter__ticks { height: 8px; position: relative; }
+  .meter__ticks span { position: absolute; top: 0; width: 1px; background: var(--rule); }
+  .meter__track { position: relative; height: 12px; background: var(--surface); border: 1px solid var(--rule); }
+  .meter__zone { position: absolute; left: 33%; right: 34%; top: 0; bottom: 0; background: var(--accent); opacity: 0.18; }
+  .meter__bound { position: absolute; top: 0; bottom: 0; width: 1px; background: var(--accent); }
+  .meter__bound.l { left: 33%; } .meter__bound.r { left: 66%; }
+  .meter__pin {
+    position: absolute; top: 50%; left: 42%;
+    transform: translate(-50%, -50%) rotate(45deg);
+    width: 14px; height: 14px; background: var(--accent);
+    border: 2px solid var(--bg); box-shadow: 0 0 0 1px var(--accent);
+  }
+  .meter__nums { position: relative; height: 14px; margin-top: 4px; font-family: var(--font-sans); font-size: 9px; color: var(--muted); }
+  .meter__nums span { position: absolute; }
+  .meter__nums .a { left: 0; } .meter__nums .b { left: 33%; transform: translateX(-50%); color: var(--accent); } .meter__nums .c { left: 66%; transform: translateX(-50%); color: var(--accent); } .meter__nums .d { right: 0; }
+  .meter__lat { display: grid; grid-template-columns: 1fr 1fr 1fr; margin-top: 2px; }
+  .meter__lat span { font-family: var(--font-sans); font-size: 9px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
+  .meter__lat .is-c { text-align: center; color: var(--accent); }
+  .meter__lat .is-r { text-align: right; }
+
+  /* Section heading on phone */
+  .ph-section-head { margin-top: 22px; display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 4px; }
+  .ph-section-head .en { font-family: var(--font-display); font-size: 16px; color: var(--ink); font-weight: 600; }
+  .ph-section-head .ar { font-family: var(--font-arabic); font-size: 13px; color: var(--gold); font-style: italic; }
+
+  /* Categories list */
+  .ph-cat-list { border-top: 1px solid var(--rule); }
+  .ph-cat { padding: 10px 0; border-bottom: 1px solid var(--rule-2); }
+  .ph-cat__top { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 6px; }
+  .ph-cat__name { display: flex; align-items: baseline; gap: 8px; }
+  .ph-cat__name .en { font-family: var(--font-display); font-size: 14px; color: var(--ink); font-weight: 600; }
+  .ph-cat__name .ar { font-family: var(--font-arabic); font-size: 12px; color: var(--gold); }
+  .ph-cat__amt { font-family: var(--font-display); font-variant-numeric: tabular-nums oldstyle-nums; font-feature-settings: "tnum","onum"; font-size: 13px; color: var(--ink); font-weight: 600; }
+  .ph-cat__amt.over { color: var(--neg); }
+  .ph-cat__amt .lim { font-size: 10px; color: var(--muted); margin-left: 5px; font-weight: 400; }
+  .ph-cat__bar { height: 2px; background: var(--rule-2); overflow: hidden; }
+  .ph-cat__bar > i { display: block; height: 100%; background: var(--accent); }
+  .ph-cat__bar > i.over { background: var(--neg); }
+  .ph-badge {
+    display: inline-flex; align-items: center; padding: 2px 7px; font-family: var(--font-sans);
+    font-size: 8px; letter-spacing: 0.16em; text-transform: uppercase; font-weight: 500;
+    color: var(--neg); border: 1px solid var(--neg); border-radius: 999px;
+  }
+
+  /* Recent txns */
+  .ph-tx-list { border-top: 1px solid var(--rule); }
+  .ph-tx { display: grid; grid-template-columns: 56px 1fr auto; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--rule-2); align-items: baseline; }
+  .ph-tx__t { font-family: var(--font-sans); font-size: 9px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
+  .ph-tx__m { font-family: var(--font-display); font-size: 13px; color: var(--ink); font-weight: 500; }
+  .ph-tx__c { font-family: var(--font-sans); font-size: 9px; color: var(--muted); margin-top: 2px; letter-spacing: 0.04em; }
+  .ph-tx__a { font-family: var(--font-display); font-variant-numeric: tabular-nums oldstyle-nums; font-feature-settings: "tnum","onum"; font-size: 13px; color: var(--ink); font-weight: 600; }
+
+  /* Bottom nav */
+  .ph-nav {
+    position: absolute; left: 0; right: 0; bottom: 0; padding: 8px 14px 16px;
+    background: var(--bg); border-top: 1px solid var(--rule);
+    display: flex; justify-content: space-around;
+  }
+  .ph-nav__item { display: flex; flex-direction: column; align-items: center; gap: 4px; color: var(--muted); min-width: 50px; }
+  .ph-nav__item.on { color: var(--accent); }
+  .ph-nav__item .dot { width: 5px; height: 5px; background: var(--rule); transform: rotate(45deg); }
+  .ph-nav__item.on .dot { background: var(--accent); }
+  .ph-nav__item .lab { font-family: var(--font-sans); font-size: 8px; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 500; }
+  .ph-nav__item.on .lab { font-weight: 600; }
+
+  /* Budgets phone — savings hero */
+  .ph-save {
+    position: relative; padding: 18px 16px; background: var(--accent); color: var(--bg);
+    border: 1px double var(--accent);
+  }
+  .ph-save::before { content: ""; position: absolute; inset: 6px; border: 1px solid var(--bg); opacity: 0.3; pointer-events: none; }
+  .ph-save .eyebrow { font-family: var(--font-sans); font-size: 9px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--bg); opacity: 0.75; font-weight: 500; }
+  .ph-save .ar { font-family: var(--font-arabic); font-size: 16px; color: var(--bg); margin-top: 5px; opacity: 0.85; font-style: italic; }
+  .ph-save__amt { display: flex; align-items: baseline; gap: 4px; margin-top: 12px; }
+  .ph-save__amt .big { font-family: var(--font-display); font-variant-numeric: tabular-nums oldstyle-nums; font-feature-settings: "tnum","onum"; font-size: 32px; font-weight: 600; line-height: 1; }
+  .ph-save__amt .small { font-family: var(--font-display); font-variant-numeric: tabular-nums oldstyle-nums; font-feature-settings: "tnum","onum"; font-size: 18px; opacity: 0.85; line-height: 1; }
+  .ph-save__amt .of { margin-left: auto; font-family: var(--font-sans); font-size: 10px; opacity: 0.75; }
+  .ph-save__bar { margin-top: 12px; height: 3px; background: rgba(243,236,216,0.25); }
+  .ph-save__bar > i { display: block; width: 57%; height: 100%; background: var(--bg); }
+  .ph-save__foot { display: flex; justify-content: space-between; margin-top: 8px; font-family: var(--font-sans); font-size: 9px; opacity: 0.85; letter-spacing: 0.08em; }
+
+  /* Onboarding phone — verse-first */
+  .ph-onb { height: 100%; display: flex; flex-direction: column; padding: 18px 22px 24px; }
+  .ph-onb__frame { flex: 1; position: relative; padding: 28px 16px 24px; border: 1px double var(--accent); margin-top: 8px; }
+  .ph-onb__frame::before { content: ""; position: absolute; inset: 6px; border: 1px solid var(--accent); opacity: 0.35; pointer-events: none; }
+  .ph-onb__head { display: flex; flex-direction: column; align-items: center; margin-bottom: 18px; }
+  .ph-onb__head .label { font-family: var(--font-sans); font-size: 10px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--accent); font-weight: 500; margin-top: 8px; }
+  .ph-onb__head .ar { font-family: var(--font-arabic); font-size: 12px; color: var(--gold); margin-top: 4px; font-style: italic; }
+  .ph-onb__verse { font-family: var(--font-arabic); font-size: 24px; line-height: 2.05; text-align: center; color: var(--ink); margin: 0 0 16px; font-weight: 400; direction: rtl; }
+  .ph-onb__verse .accent { color: var(--accent); }
+  .ph-onb__div { display: flex; justify-content: center; margin-bottom: 14px; }
+  .ph-onb__gloss { font-family: var(--font-display); font-style: italic; font-size: 13px; line-height: 1.55; color: var(--ink-2); text-align: center; margin: 0 auto; max-width: 260px; }
+  .ph-onb__below { margin-top: 20px; }
+  .ph-onb__h { font-family: var(--font-display); font-size: 26px; line-height: 1.1; color: var(--ink); margin: 0 0 4px; text-align: center; letter-spacing: -0.01em; font-weight: 500; }
+  .ph-onb__h em { color: var(--accent); font-style: italic; }
+  .ph-onb__p { font-family: var(--font-body); font-size: 12px; line-height: 1.55; color: var(--muted); margin: 0 16px 18px; text-align: center; }
+  .ph-onb__btn {
+    width: 100%; padding: 12px 18px; border: 1px solid var(--ink); background: var(--ink); color: var(--bg);
+    font-family: var(--font-sans); font-size: 12px; font-weight: 600;
+    letter-spacing: 0.16em; text-transform: uppercase; border-radius: 0; display: inline-flex; justify-content: center; align-items: baseline; gap: 8px;
+  }
+  .ph-onb__btn .ar { font-family: var(--font-arabic); font-size: 15px; font-weight: 400; text-transform: none; letter-spacing: 0; }
+  .ph-onb__dots { display: flex; justify-content: center; gap: 6px; margin-top: 16px; }
+  .ph-onb__dots i { width: 5px; height: 5px; background: var(--rule); transform: rotate(45deg); display: block; }
+  .ph-onb__dots i.on { width: 16px; background: var(--accent); }
+
+  /* Corner ornament (smaller in phone) */
+  .corner-orn { position: absolute; }
+
+  /* =========================================================
+     BILINGUAL SWAP — EN/ع toggle behavior
+     ========================================================= */
+
+  /* =========================================================
+     RESPONSIVE
+     ========================================================= */
+  @media (max-width: 1100px) {
+    .wrap, .nav, .footer { padding-left: 40px; padding-right: 40px; }
+    .hero, .verse-folio, .how, .app, .features, .privacy, .colophon { padding-left: 40px; padding-right: 40px; }
+    .hero__grid { gap: 40px; }
+    .verse-frame { padding: 72px 56px 64px; }
+    .verse-frame__verse { font-size: 44px; }
+    .hero__verse { font-size: 44px; }
+  }
+  @media (max-width: 880px) {
+    .nav { padding: 16px 24px; flex-wrap: wrap; gap: 16px; }
+    .nav__links { gap: 22px; flex-wrap: wrap; justify-content: flex-end; }
+    .hero, .verse-folio, .how, .app, .features, .privacy, .colophon { padding-left: 24px; padding-right: 24px; }
+    .hero { padding-top: 56px; padding-bottom: 56px; }
+    .hero__folio { display: none; }
+    .hero__grid { grid-template-columns: minmax(0, 1fr); margin-top: 16px; }
+    .hero__grid > * { min-width: 0; }
+    .hero__phone-wrap { margin-top: 32px; }
+    .hero__phone-wrap .margin-note { display: none; }
+    .hero__verse { font-size: 40px; }
+    .hero__gloss { font-size: 24px; }
+    .hero__body { font-size: 16px; }
+    .hero__spec { grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    .verse-folio { padding-top: 64px; padding-bottom: 64px; }
+    .verse-folio__page-header { margin-bottom: 40px; }
+    .verse-frame { padding: 56px 28px 48px; }
+    .verse-frame__verse { font-size: 32px; line-height: 1.95; }
+    .verse-frame__translation { font-size: 18px; }
+    .verse-gloss { grid-template-columns: 1fr; gap: 24px; }
+    .verse-gloss__sep { display: none; }
+    .how, .app, .features, .privacy { padding-top: 64px; padding-bottom: 64px; }
+    .how__title-row, .features__title-row, .privacy__title-row, .app__intro {
+      grid-template-columns: 1fr; gap: 20px; margin-bottom: 32px;
+    }
+    .how__title, .features__title, .privacy__title, .app__intro h2 { font-size: 36px; }
+    .how__steps { grid-template-columns: 1fr; }
+    .how__step + .how__step { border-left: none; border-top: 1px solid var(--rule); }
+    .features__row { grid-template-columns: 50px 1fr; row-gap: 8px; padding: 24px 0; }
+    .features__desc { grid-column: 1 / -1; padding-left: 74px; }
+    .features__motif { display: none; }
+    .privacy__row { grid-template-columns: 50px 1fr; row-gap: 8px; padding: 22px 0; }
+    .privacy__desc { grid-column: 1 / -1; padding-left: 74px; }
+    .app__gallery { gap: 24px; }
+    .app__gallery-item .phone { transform: scale(0.6); margin-bottom: -304px; }
+    .colophon { padding: 80px 24px; }
+    .colophon__title { font-size: 44px; }
+    .colophon__tag { font-size: 22px; }
+    .footer { grid-template-columns: 1fr; text-align: center; gap: 12px; padding: 28px 24px; }
+    .footer__links { justify-content: center; flex-wrap: wrap; }
+  }
+  @media (max-width: 480px) {
+    .nav__brand .word { font-size: 18px; }
+    .nav__brand .word-ar { font-size: 18px; }
+    .nav__links { gap: 16px; }
+    .nav__link .en { font-size: 12px; }
+    .nav__link .ar { font-size: 10px; }
+    .hero__verse { font-size: 32px; }
+    .hero__gloss { font-size: 20px; }
+    .verse-frame__verse { font-size: 26px; }
+    .verse-frame__translation { font-size: 16px; }
+    .how__title, .features__title, .privacy__title, .app__intro h2 { font-size: 28px; }
+    .features__heading { font-size: 20px; }
+    .colophon__title { font-size: 34px; }
+    .colophon__tag { font-size: 18px; }
+    .hero__phone-wrap .phone { transform: scale(0.62); }
+    .hero__phone-wrap { height: 480px; }
+    .app__gallery-item .phone { transform: scale(0.52); margin-bottom: -370px; }
+    .app__gallery-item { max-width: 100%; overflow: hidden; }
+  }
+
+  /* =========================================================
+     ARABIC PAGE — right to left
+     ========================================================= */
+  :root {
+    --font-display: "Amiri", "IBM Plex Sans Arabic", serif;
+    --font-body:    "Amiri", "IBM Plex Sans Arabic", serif;
+    --font-sans:    "IBM Plex Sans Arabic", "IBM Plex Sans", system-ui, sans-serif;
+  }
+  body { font-family: var(--font-arabic); }
+  body * { font-style: normal; }
+  .qw-eyebrow, .qw-page-header, .btn, .lang-toggle, .hero__ref, .hero__spec .k,
+  .verse-frame__head .label, .app__gallery-item .label, .phone__folio, .ph-hero__amt .cur,
+  .ph-hero__right .of, .ph-nav__item .lab, .ph-save .eyebrow, .ph-save__foot, .ph-onb__head .label,
+  .ph-onb__btn, .ph-badge { letter-spacing: 0; text-transform: none; }
+  .qw-eyebrow { font-size: 13px; }
+  .qw-page-header { font-size: 12px; }
+  .btn { font-size: 15px; }
+  .lang-toggle { font-family: var(--font-display); font-size: 14px; }
+  .nav__link .en { font-size: 16px; }
+  .hero__deco { right: auto; left: -180px; }
+  .hero__phone-wrap .margin-note { right: auto; left: 0; }
+  .hero__ref { font-size: 13px; margin-bottom: 16px; }
+  .hero__gloss { font-size: 26px; line-height: 1.5; }
+  .hero__body { font-size: 19px; line-height: 1.9; }
+  .hero__body strong { color: var(--ink); font-weight: 700; }
+  .hero__spec .k { font-size: 12px; }
+  .hero__spec .v { font-size: 15px; }
+  .how__deco { left: auto; right: -120px; }
+  .how__title, .app__intro h2, .features__title, .privacy__title, .colophon__title { line-height: 1.35; letter-spacing: 0; }
+  .how__step + .how__step { border-left: none; border-right: 1px solid var(--rule); }
+  .how__step p { font-size: 16px; line-height: 1.9; }
+  .how__step-num { font-style: normal; }
+  .app__intro p { font-size: 17px; line-height: 1.9; }
+  .app__gallery-item .label { font-size: 13px; }
+  .features__desc, .privacy__desc { font-size: 16px; line-height: 1.9; }
+  .verse-frame__translation { font-size: 20px; line-height: 1.9; }
+  .verse-gloss__col p { font-size: 15px; line-height: 1.8; }
+  .colophon__tag { font-size: 22px; }
+  .footer__links { font-family: var(--font-arabic); font-size: 14px; }
+  .footer__center { font-family: var(--font-arabic); font-size: 14px; }
+  /* phone mock */
+  .ph-hero__right { text-align: left; }
+  .ph-hero__amt .cur { margin-left: 0; margin-right: 4px; font-size: 11px; }
+  .ph-cat__amt .lim { margin-left: 0; margin-right: 5px; }
+  .ph-save__amt .of { margin-left: 0; margin-right: auto; }
+  .ph-head__title .en, .ph-cat__name .en, .ph-section-head .en { font-family: var(--font-arabic); }
+  .ph-nav__item .lab { font-size: 10px; }
+  .ph-verdict .txt { font-size: 13px; }
+  .meter { direction: ltr; }
+  .ph-hero__amt .num, .ph-save__amt .num { display: inline-flex; align-items: baseline; gap: 2px; }
+  .meter__top { direction: rtl; }
+  .ph-onb__h { font-size: 28px; line-height: 1.4; }
+  @media (max-width: 880px) {
+    .how__step + .how__step { border-right: none; }
+    .features__desc, .privacy__desc { padding-left: 0; padding-right: 74px; }
+    .hero__gloss { font-size: 22px; }
+  }
+  @media (max-width: 480px) {
+    .hero__gloss { font-size: 20px; }
+    .hero__body { font-size: 17px; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <a href="index-ar.html" class="nav__brand">
+    <svg class="mark" width="22" height="22" viewBox="0 0 22 22" aria-hidden="true">
+      <path fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="miter"
+        d="M11 0 L12.94 6.39 L18.94 3.22 L15.76 9.21 L22 11 L15.76 12.79 L18.94 18.78 L12.94 15.61 L11 22 L9.06 15.61 L3.06 18.78 L6.24 12.79 L0 11 L6.24 9.21 L3.06 3.22 L9.06 6.39 Z"/>
+    </svg>
+    <span class="word-ar">قواما</span>
+    <span class="word" lang="en">Qawama</span>
+  </a>
+  <div class="nav__links">
+    <a class="nav__link" href="#verse"><span class="en">الآية</span></a>
+    <a class="nav__link" href="#how"><span class="en">كيف يقرأ</span></a>
+    <a class="nav__link" href="#app"><span class="en">التطبيق</span></a>
+    <a class="nav__link" href="#privacy"><span class="en">الخصوصية</span></a>
+    <a class="lang-toggle" href="index.html" hreflang="en" lang="en">English</a>
+    <a class="btn btn--sm" href="#cta">حمّل التطبيق</a>
+  </div>
+</nav>
+
+<section class="hero" id="hero">
+  <svg class="hero__deco" width="520" height="520" viewBox="0 0 520 520" aria-hidden="true">
+    <path fill="none" stroke="currentColor" stroke-width="0.8" stroke-linejoin="miter"
+      d="M260 0 L305.7 151 L447.6 76.1 L372.7 218 L520 260 L372.7 302 L447.6 443.9 L305.7 369 L260 520 L214.3 369 L72.4 443.9 L147.3 302 L0 260 L147.3 218 L72.4 76.1 L214.3 151 Z"/>
+  </svg>
+
+  <div class="hero__folio qw-page-header">
+    <span>قواما · <span lang="en">Qawama</span></span>
+    <span class="ar">إنفاق متوازن، حياة مباركة</span>
+    <span>سلطنة عُمان · ٢٠٢٦</span>
+  </div>
+
+  <div class="hero__grid">
+    <div>
+      <div class="qw-eyebrow hero__eyebrow">للمسلمين في عُمان والخليج</div>
+
+      <p class="hero__verse">﴿ بَيْنَ ذَٰلِكَ <span class="accent">قَوَامًا</span> ﴾</p>
+      <p class="hero__ref">سورة الفرقان · الآية ٦٧</p>
+      <p class="hero__gloss">القَوَام هو الاعتدال في الإنفاق: لا إسراف ولا إقتار.</p>
+
+      <p class="hero__body">قواما تطبيقٌ يعينك على تنظيم ميزانيتك، ويقوم على مبدأ قرآني واحد: أن يكون إنفاقك وسطاً بين <strong>الإسراف</strong>، وهو الإنفاق فوق الحاجة، و<strong>الإقتار</strong>، وهو التضييق فيما يلزم. يقرأ رسائل بنكك على هاتفك، ويصنّف كل معاملة، ويبيّن لك موضع إنفاقك من الحدود الشهرية التي تضعها.</p>
+
+      <div class="hero__ctas">
+        <a class="btn btn--lg" href="#cta">حمّله من Google Play</a>
+        <a class="btn btn--outline btn--lg" href="#verse">اقرأ الآية ←</a>
+      </div>
+
+      <div class="hero__spec">
+        <div><div class="k">صُمّم لـ</div><div class="v">عُمان والخليج</div></div>
+        <div><div class="k">العملة</div><div class="v">الريال العُماني بثلاث خانات عشرية</div></div>
+        <div><div class="k">الخصوصية</div><div class="v">بياناتك على هاتفك أولاً</div></div>
+        <div><div class="k">اللغة والجهاز</div><div class="v">العربية والإنجليزية · أندرويد</div></div>
+      </div>
+    </div>
+
+    <div class="hero__phone-wrap">
+      <div class="margin-note qw-margin">نموذج · شاشة اليوم</div>
+      <div class="phone" aria-hidden="true">
+        <div class="phone__screen">
+          <div class="phone__status"><span>٩:٤١</span><span></span></div>
+          <div class="phone__notch"></div>
+          <div class="phone__folio"><span>اليوم</span><span class="ar">رمضان ١٤٤٧</span></div>
+          <div class="phone__content">
+            <div class="ph-head">
+              <div>
+                <div class="qw-eyebrow">اليوم ١٤ · رمضان ١٤٤٧</div>
+                <div class="ph-head__title"><span class="en">السلام عليكم، سارة</span></div>
+              </div>
+              <div class="ph-head__badge">
+                <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+                  <path fill="none" stroke="#B8552E" stroke-width="1.2" stroke-linejoin="miter"
+                    d="M8 0 L9.4 4.65 L13.78 2.34 L11.47 6.72 L16 8 L11.47 9.28 L13.78 13.66 L9.4 11.35 L8 16 L6.6 11.35 L2.22 13.66 L4.53 9.28 L0 8 L4.53 6.72 L2.22 2.34 L6.6 4.65 Z"/>
+                </svg>
+              </div>
+            </div>
+            <div class="ph-body">
+              <div class="ph-hero">
+                <div class="ph-hero__top">
+                  <div>
+                    <div class="qw-eyebrow">هذا الشهر · الإنفاق</div>
+                    <div class="ph-hero__amt"><span class="num" dir="ltr"><span class="big">٤٩٠</span><span class="small">٫٧٠٠</span></span><span class="cur">ر.ع.</span></div>
+                  </div>
+                  <div class="ph-hero__right">
+                    <div class="of">من الحد</div>
+                    <div class="lim">١٬٢٠٠٫٠٠٠</div>
+                    <div class="rem">باقٍ ١٤ يوماً</div>
+                  </div>
+                </div>
+                <div class="ph-hero__rule"></div>
+                <div class="meter">
+                  <div class="meter__top"><div class="qw-eyebrow">مقياس القَوَام</div></div>
+                  <div class="meter__labels"><span class="ar is-l">إسراف</span><span class="ar is-c">قَوَام</span><span class="ar is-r">إقتار</span></div>
+                  <div class="meter__ticks">
+                    <span style="left:0%;height:8px"></span><span style="left:10%;height:4px"></span><span style="left:20%;height:4px"></span><span style="left:30%;height:4px"></span><span style="left:40%;height:4px"></span><span style="left:50%;height:6px"></span><span style="left:60%;height:4px"></span><span style="left:70%;height:4px"></span><span style="left:80%;height:4px"></span><span style="left:90%;height:4px"></span><span style="left:100%;height:8px"></span>
+                  </div>
+                  <div class="meter__track"><div class="meter__zone"></div><div class="meter__bound l"></div><div class="meter__bound r"></div><div class="meter__pin"></div></div>
+                </div>
+                <div class="ph-verdict">
+                  <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true">
+                    <path fill="none" stroke="#B8552E" stroke-width="1.5" stroke-linejoin="miter"
+                      d="M7 0 L8.225 4.07 L12.06 2.05 L10.04 5.88 L14 7 L10.04 8.12 L12.06 11.95 L8.225 9.93 L7 14 L5.775 9.93 L1.94 11.95 L3.96 8.12 L0 7 L3.96 5.88 L1.94 2.05 L5.775 4.07 Z"/>
+                  </svg>
+                  <div class="txt">ضمن القَوَام · أبطأ بـ ٤٪ من متوسط آخر ٣٠ يوماً.</div>
+                </div>
+              </div>
+              <div class="ph-section-head"><span class="en">الفئات</span></div>
+              <div class="ph-cat-list">
+                <div class="ph-cat"><div class="ph-cat__top"><div class="ph-cat__name"><span class="en">بقالة</span></div><div class="ph-cat__amt">١٤٢٫٥٠٠<span class="lim">/ ٢٥٠٫٠٠٠</span></div></div><div class="ph-cat__bar"><i style="width:57%"></i></div></div>
+                <div class="ph-cat"><div class="ph-cat__top"><div class="ph-cat__name"><span class="en">مواصلات</span></div><div class="ph-cat__amt">٦٨٫٢٠٠<span class="lim">/ ٩٠٫٠٠٠</span></div></div><div class="ph-cat__bar"><i style="width:76%"></i></div></div>
+                <div class="ph-cat"><div class="ph-cat__top"><div class="ph-cat__name"><span class="en">مطاعم</span><span class="ph-badge">تجاوز</span></div><div class="ph-cat__amt over">١٩٦٫٠٠٠<span class="lim">/ ١٨٠٫٠٠٠</span></div></div><div class="ph-cat__bar"><i class="over" style="width:100%"></i></div></div>
+                <div class="ph-cat"><div class="ph-cat__top"><div class="ph-cat__name"><span class="en">فواتير</span></div><div class="ph-cat__amt">٨٤٫٠٠٠<span class="lim">/ ١٢٠٫٠٠٠</span></div></div><div class="ph-cat__bar"><i style="width:70%"></i></div></div>
+              </div>
+            </div>
+            <div class="ph-nav">
+              <div class="ph-nav__item on"><span class="dot"></span><span class="lab">اليوم</span></div>
+              <div class="ph-nav__item"><span class="dot"></span><span class="lab">السجل</span></div>
+              <div class="ph-nav__item"><span class="dot"></span><span class="lab">الميزان</span></div>
+              <div class="ph-nav__item"><span class="dot"></span><span class="lab">التحليلات</span></div>
+              <div class="ph-nav__item"><span class="dot"></span><span class="lab">المزيد</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="verse-folio" id="verse">
+  <svg class="verse-folio__deco" viewBox="0 0 1280 1100" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs>
+      <pattern id="tess" x="0" y="0" width="56" height="56" patternUnits="userSpaceOnUse">
+        <g transform="translate(28,28)">
+          <rect x="-16.8" y="-16.8" width="33.6" height="33.6" fill="none" stroke="currentColor" stroke-width="0.7"/>
+          <rect x="-16.8" y="-16.8" width="33.6" height="33.6" fill="none" stroke="currentColor" stroke-width="0.7" transform="rotate(45)"/>
+        </g>
+      </pattern>
+    </defs>
+    <rect width="100%" height="100%" fill="url(#tess)"/>
+  </svg>
+
+  <div class="qw-page-header verse-folio__page-header">
+    <span>الآية</span>
+    <span style="color: var(--accent)">أصل الاسم</span>
+    <span>سورة الفرقان · ٦٧</span>
+  </div>
+
+  <div class="verse-frame">
+    <svg class="verse-frame__corner tl" width="64" height="64" viewBox="0 0 56 56" aria-hidden="true"><use href="#corner"/></svg>
+    <svg class="verse-frame__corner tr" width="64" height="64" viewBox="0 0 56 56" aria-hidden="true"><use href="#corner"/></svg>
+    <svg class="verse-frame__corner bl" width="64" height="64" viewBox="0 0 56 56" aria-hidden="true"><use href="#corner"/></svg>
+    <svg class="verse-frame__corner br" width="64" height="64" viewBox="0 0 56 56" aria-hidden="true"><use href="#corner"/></svg>
+
+    <div class="verse-frame__head">
+      <svg width="42" height="42" viewBox="0 0 32 32" aria-hidden="true"><use href="#surah-mark"/></svg>
+      <div class="label">سورة الفرقان · الآية ٦٧</div>
+      <div class="ar">مكية</div>
+    </div>
+
+    <p class="verse-frame__verse">
+      ﴿ وَالَّذِينَ إِذَا أَنفَقُوا<br/>
+      لَمْ يُسْرِفُوا وَلَمْ يَقْتُرُوا<br/>
+      وَكَانَ بَيْنَ ذَٰلِكَ <span class="accent">قَوَامًا</span> ﴾
+    </p>
+
+    <div class="verse-frame__divider">
+      <svg width="200" height="7" viewBox="0 0 200 7" aria-hidden="true">
+        <line x1="0" y1="3.5" x2="78" y2="3.5" stroke="#A07C3E" stroke-width="0.6" opacity="0.55"/>
+        <line x1="122" y1="3.5" x2="200" y2="3.5" stroke="#A07C3E" stroke-width="0.6" opacity="0.55"/>
+        <rect x="83.5" y="1" width="5" height="5" fill="none" stroke="#A07C3E" stroke-width="0.8" transform="rotate(45 86 3.5)"/>
+        <rect x="97.5" y="1" width="5" height="5" fill="none" stroke="#A07C3E" stroke-width="0.8" transform="rotate(45 100 3.5)"/>
+        <rect x="111.5" y="1" width="5" height="5" fill="none" stroke="#A07C3E" stroke-width="0.8" transform="rotate(45 114 3.5)"/>
+      </svg>
+    </div>
+
+    <p class="verse-frame__translation">ومن هذه الآية أخذ التطبيق اسمه: أن يكون إنفاقك وسطاً، لا يتجاوز الحاجة ولا يقصّر عمّا يلزم.</p>
+
+    <div class="verse-gloss">
+      <div class="verse-gloss__col">
+        <div class="ar">إسراف</div>
+        <p>الإنفاق فوق الحاجة.</p>
+      </div>
+      <div class="verse-gloss__sep"></div>
+      <div class="verse-gloss__col">
+        <div class="ar is-center">قَوَام</div>
+        <p>الاعتدال بين الإسراف والإقتار، لا زيادة ولا تقتير.</p>
+      </div>
+      <div class="verse-gloss__sep"></div>
+      <div class="verse-gloss__col">
+        <div class="ar">إقتار</div>
+        <p>التضييق فيما يلزم من نفقة.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="how" id="how">
+  <svg class="how__deco" width="420" height="420" viewBox="0 0 420 420" aria-hidden="true">
+    <g fill="none" stroke="currentColor" stroke-width="0.8">
+      <rect x="84" y="84" width="252" height="252"/>
+      <rect x="84" y="84" width="252" height="252" transform="rotate(45 210 210)"/>
+    </g>
+  </svg>
+
+  <div class="qw-page-header" style="margin-bottom: 56px;">
+    <span>كيف يقرأ</span>
+    <span style="color: var(--accent)">ثلاث خطوات</span>
+    <span>من رسالة البنك إلى ميزانيتك</span>
+  </div>
+
+  <div class="how__title-row">
+    <div class="qw-eyebrow">طريقة العمل</div>
+    <h2 class="how__title">ثلاث خطوات بين رسالة بنكك<br/>وميزانيتك.</h2>
+  </div>
+
+  <div class="how__steps">
+    <div class="how__step">
+      <div class="how__step-num-row"><span class="how__step-num">١</span></div>
+      <h3>يقرأ الرسالة</h3>
+      <p>حين تصلك رسالة من بنكك، يقرؤها قواما على هاتفك. يدعم بنك مسقط، والبنك الوطني العُماني، وبنك ظفار، وبنك عُمان العربي، وصحار الدولي، وبنك العز الإسلامي، وبنك نزوى، وأمريكان إكسبريس عُمان، ولا يُنشئ معاملاتٍ إلا من البنوك التي تفعّلها. ولا يرفع قواما نصّ الرسالة أبداً، ولا حتى في النسخة الاحتياطية.</p>
+    </div>
+    <div class="how__step">
+      <div class="how__step-num-row">
+        <span class="how__step-num">٢</span>
+        <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true">
+          <path fill="none" stroke="#B8552E" stroke-width="1.4" stroke-linejoin="miter"
+            d="M10 0 L11.75 5.81 L17.13 2.93 L14.25 8.31 L20 10 L14.25 11.69 L17.13 17.07 L11.75 14.19 L10 20 L8.25 14.19 L2.87 17.07 L5.75 11.69 L0 10 L5.75 8.31 L2.87 2.93 L8.25 5.81 Z"/>
+        </svg>
+      </div>
+      <h3>يعرف التاجر ويصنّفه</h3>
+      <p>في التطبيق قائمةٌ بمتاجر معروفة في عُمان، مثل لولو وكارفور وطلبات، فيضع كل معاملة في فئتها لحظة وصولها: بقالة، مطاعم، مواصلات، فواتير. وإذا صحّحتَ تصنيفاً، يمكنك أن تطبّقه على المعاملات المشابهة.</p>
+    </div>
+    <div class="how__step">
+      <div class="how__step-num-row"><span class="how__step-num">٣</span></div>
+      <h3>يبيّن موضعك من القَوَام</h3>
+      <p>تضع لكل فئة حداً شهرياً، فيعرض قواما إنفاقك على «مقياس القَوَام»، وترى بنظرة واحدة هل أنت ضمن حدودك أم تجاوزتها. ويصلك تنبيه على هاتفك حين تقترب من الحد أو تتجاوزه.</p>
+    </div>
+  </div>
+</section>
+
+<section class="app" id="app">
+  <div class="app__inner">
+    <div class="qw-page-header" style="margin-bottom: 56px;">
+      <span>التطبيق</span>
+      <span style="color: var(--accent)">نماذج من الشاشات</span>
+      <span>أندرويد</span>
+    </div>
+
+    <div class="app__intro">
+      <h2>ميزانية بيتك،<br/>بهدوء واعتدال.</h2>
+      <p>خمس شاشات رئيسية، ولا ازدحام في أيٍّ منها: اليوم، والسجل، والميزان، والتحليلات، والمزيد. كل شاشة مرتّبة كصفحة من مخطوطة: أعمدة واضحة، وملاحظات في الهامش، ورقمٌ رئيسي واحد.</p>
+    </div>
+
+    <div class="app__gallery">
+      <div class="app__gallery-item">
+        <div class="phone" aria-hidden="true">
+          <div class="phone__screen">
+            <div class="phone__status"><span>٩:٤١</span><span></span></div>
+            <div class="phone__notch"></div>
+            <div class="phone__folio"><span>اليوم</span><span class="ar">رمضان ١٤٤٧</span></div>
+            <div class="phone__content">
+              <div class="ph-head">
+                <div>
+                  <div class="qw-eyebrow">اليوم ١٤ · رمضان ١٤٤٧</div>
+                  <div class="ph-head__title"><span class="en">السلام عليكم، سارة</span></div>
+                </div>
+              </div>
+              <div class="ph-body">
+                <div class="ph-hero">
+                  <div class="ph-hero__top">
+                    <div>
+                      <div class="qw-eyebrow">هذا الشهر · الإنفاق</div>
+                      <div class="ph-hero__amt"><span class="num" dir="ltr"><span class="big">٤٩٠</span><span class="small">٫٧٠٠</span></span><span class="cur">ر.ع.</span></div>
+                    </div>
+                    <div class="ph-hero__right">
+                      <div class="of">من الحد</div>
+                      <div class="lim">١٬٢٠٠٫٠٠٠</div>
+                      <div class="rem">باقٍ ١٤ يوماً</div>
+                    </div>
+                  </div>
+                  <div class="ph-hero__rule"></div>
+                  <div class="meter">
+                    <div class="meter__top"><div class="qw-eyebrow">مقياس القَوَام</div></div>
+                    <div class="meter__labels"><span class="ar is-l">إسراف</span><span class="ar is-c">قَوَام</span><span class="ar is-r">إقتار</span></div>
+                    <div class="meter__ticks">
+                      <span style="left:0%;height:8px"></span><span style="left:10%;height:4px"></span><span style="left:20%;height:4px"></span><span style="left:30%;height:4px"></span><span style="left:40%;height:4px"></span><span style="left:50%;height:6px"></span><span style="left:60%;height:4px"></span><span style="left:70%;height:4px"></span><span style="left:80%;height:4px"></span><span style="left:90%;height:4px"></span><span style="left:100%;height:8px"></span>
+                    </div>
+                    <div class="meter__track"><div class="meter__zone"></div><div class="meter__bound l"></div><div class="meter__bound r"></div><div class="meter__pin"></div></div>
+                  </div>
+                </div>
+                <div class="ph-section-head"><span class="en">الفئات</span></div>
+                <div class="ph-cat-list">
+                  <div class="ph-cat"><div class="ph-cat__top"><div class="ph-cat__name"><span class="en">بقالة</span></div><div class="ph-cat__amt">١٤٢٫٥٠٠<span class="lim">/ ٢٥٠٫٠٠٠</span></div></div><div class="ph-cat__bar"><i style="width:57%"></i></div></div>
+                  <div class="ph-cat"><div class="ph-cat__top"><div class="ph-cat__name"><span class="en">مطاعم</span></div><div class="ph-cat__amt over">١٩٦٫٠٠٠<span class="lim">/ ١٨٠٫٠٠٠</span></div></div><div class="ph-cat__bar"><i class="over" style="width:100%"></i></div></div>
+                </div>
+              </div>
+              <div class="ph-nav">
+                <div class="ph-nav__item on"><span class="dot"></span><span class="lab">اليوم</span></div>
+                <div class="ph-nav__item"><span class="dot"></span><span class="lab">السجل</span></div>
+                <div class="ph-nav__item"><span class="dot"></span><span class="lab">الميزان</span></div>
+                <div class="ph-nav__item"><span class="dot"></span><span class="lab">التحليلات</span></div>
+                <div class="ph-nav__item"><span class="dot"></span><span class="lab">المزيد</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="label">١ · اليوم</div>
+      </div>
+
+      <div class="app__gallery-item">
+        <div class="phone" aria-hidden="true">
+          <div class="phone__screen">
+            <div class="phone__status"><span>٩:٤١</span><span></span></div>
+            <div class="phone__notch"></div>
+            <div class="phone__folio"><span>الميزان</span><span class="ar">رمضان ١٤٤٧</span></div>
+            <div class="phone__content">
+              <div class="ph-head">
+                <div>
+                  <div class="qw-eyebrow">رمضان ١٤٤٧ · الحدود</div>
+                  <div class="ph-head__title"><span class="en">الميزان</span></div>
+                </div>
+                <div class="qw-margin">+ جديد</div>
+              </div>
+              <div class="ph-body">
+                <div class="ph-save">
+                  <div class="eyebrow">هدف ادخار</div>
+                  <div class="ar">ادخار للحج</div>
+                  <div class="ph-save__amt">
+                    <span class="num" dir="ltr"><span class="big">٢٬٨٤٠</span><span class="small">٫٥٠٠</span></span>
+                    <span class="of">من ٥٬٠٠٠٫٠٠٠</span>
+                  </div>
+                  <div class="ph-save__bar"><i></i></div>
+                  <div class="ph-save__foot"><span>٥٧٪ مدّخر</span><span>٩ أشهر بالوتيرة الحالية</span></div>
+                </div>
+                <div class="ph-section-head"><span class="en">الحدود الشهرية</span></div>
+                <div class="ph-cat-list" style="border-top: none; margin-top: 8px;">
+                  <div class="ph-cat"><div class="ph-cat__top"><div class="ph-cat__name"><span class="en">بقالة</span></div><div class="ph-cat__amt">١٤٢٫٥٠٠<span class="lim">/ ٢٥٠٫٠٠٠</span></div></div><div class="ph-cat__bar"><i style="width:57%"></i></div></div>
+                  <div class="ph-cat"><div class="ph-cat__top"><div class="ph-cat__name"><span class="en">مطاعم</span><span class="ph-badge">تجاوز</span></div><div class="ph-cat__amt over">١٩٦٫٠٠٠<span class="lim">/ ١٨٠٫٠٠٠</span></div></div><div class="ph-cat__bar"><i class="over" style="width:100%"></i></div></div>
+                  <div class="ph-cat"><div class="ph-cat__top"><div class="ph-cat__name"><span class="en">مواصلات</span></div><div class="ph-cat__amt">٦٨٫٢٠٠<span class="lim">/ ٩٠٫٠٠٠</span></div></div><div class="ph-cat__bar"><i style="width:76%"></i></div></div>
+                  <div class="ph-cat"><div class="ph-cat__top"><div class="ph-cat__name"><span class="en">فواتير</span></div><div class="ph-cat__amt">٨٤٫٠٠٠<span class="lim">/ ١٢٠٫٠٠٠</span></div></div><div class="ph-cat__bar"><i style="width:70%"></i></div></div>
+                </div>
+              </div>
+              <div class="ph-nav">
+                <div class="ph-nav__item"><span class="dot"></span><span class="lab">اليوم</span></div>
+                <div class="ph-nav__item"><span class="dot"></span><span class="lab">السجل</span></div>
+                <div class="ph-nav__item on"><span class="dot"></span><span class="lab">الميزان</span></div>
+                <div class="ph-nav__item"><span class="dot"></span><span class="lab">التحليلات</span></div>
+                <div class="ph-nav__item"><span class="dot"></span><span class="lab">المزيد</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="label">٢ · الميزان</div>
+      </div>
+
+      <div class="app__gallery-item">
+        <div class="phone" aria-hidden="true">
+          <div class="phone__screen">
+            <div class="phone__status"><span>٩:٤١</span><span></span></div>
+            <div class="phone__notch"></div>
+            <div class="phone__folio"><span>قواما</span><span class="ar">البداية</span></div>
+            <div class="phone__content" style="padding-top: 0;">
+              <div class="ph-onb">
+                <div class="ph-onb__frame">
+                  <div class="ph-onb__head">
+                    <svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><use href="#surah-mark"/></svg>
+                    <div class="label">سورة الفرقان · الآية ٦٧</div>
+                  </div>
+                  <p class="ph-onb__verse">
+                    وَالَّذِينَ إِذَا أَنفَقُوا<br/>
+                    لَمْ يُسْرِفُوا وَلَمْ يَقْتُرُوا<br/>
+                    وَكَانَ بَيْنَ ذَٰلِكَ <span class="accent">قَوَامًا</span>
+                  </p>
+                  <div class="ph-onb__div">
+                    <svg width="120" height="7" viewBox="0 0 120 7" aria-hidden="true">
+                      <line x1="0" y1="3.5" x2="46" y2="3.5" stroke="#A07C3E" stroke-width="0.6" opacity="0.55"/>
+                      <line x1="74" y1="3.5" x2="120" y2="3.5" stroke="#A07C3E" stroke-width="0.6" opacity="0.55"/>
+                      <rect x="49.5" y="1" width="5" height="5" fill="none" stroke="#A07C3E" stroke-width="0.8" transform="rotate(45 52 3.5)"/>
+                      <rect x="57.5" y="1" width="5" height="5" fill="none" stroke="#A07C3E" stroke-width="0.8" transform="rotate(45 60 3.5)"/>
+                      <rect x="65.5" y="1" width="5" height="5" fill="none" stroke="#A07C3E" stroke-width="0.8" transform="rotate(45 68 3.5)"/>
+                    </svg>
+                  </div>
+                  <p class="ph-onb__gloss">والذين إذا أنفقوا لم يُسرفوا ولم يُقتّروا، بل كان إنفاقهم وسطاً بين ذلك.</p>
+                </div>
+                <div class="ph-onb__below">
+                  <h1 class="ph-onb__h">إنفاق <em>متوازن</em></h1>
+                  <p class="ph-onb__p">تطبيق ميزانية يقوم على القَوَام.</p>
+                  <button class="ph-onb__btn" tabindex="-1">ابدأ</button>
+                  <div class="ph-onb__dots"><i class="on"></i><i></i><i></i><i></i></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="label">٣ · البداية</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="features" id="features">
+  <div class="qw-page-header" style="margin-bottom: 56px;">
+    <span>ما يفعله</span>
+    <span style="color: var(--accent)">ست ميزات</span>
+    <span>في الإصدار الأول</span>
+  </div>
+
+  <div class="features__title-row">
+    <div class="qw-eyebrow">ست ميزات</div>
+    <h2 class="features__title">ميزات أقل،<em> وعناية أكبر.</em></h2>
+  </div>
+
+  <div class="features__list">
+    <div class="features__row">
+      <span class="features__num">١</span>
+      <div><h3 class="features__heading">يقرأ رسائل بنكك</h3></div>
+      <p class="features__desc">من البنوك العُمانية الثمانية المدعومة، ومن المُرسِلين الذين تفعّلهم فقط. تُقرأ على هاتفك، ولا يرفع قواما نصّها أبداً.</p>
+      <div class="features__motif"></div>
+    </div>
+    <div class="features__row">
+      <span class="features__num">٢</span>
+      <div><h3 class="features__heading">يعرف التاجر ويصنّفه</h3></div>
+      <p class="features__desc">يصنّف كل معاملة تلقائياً لحظة وصولها، ويتعلّم من تصحيحاتك عبر قواعد التصنيف التي تضعها.</p>
+      <div class="features__motif"></div>
+    </div>
+    <div class="features__row">
+      <span class="features__num">٣</span>
+      <div><h3 class="features__heading">يبيّن موضعك من القَوَام</h3></div>
+      <p class="features__desc">مقياسٌ أفقي واحد: إسراف، قَوَام، إقتار. ترى فيه إنفاقك مقارنةً بالحدود الشهرية التي وضعتها لكل فئة.</p>
+      <div class="features__motif">
+        <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true">
+          <path fill="none" stroke="#B8552E" stroke-width="1.2" stroke-linejoin="miter"
+            d="M11 0 L12.94 6.39 L18.94 3.22 L15.76 9.21 L22 11 L15.76 12.79 L18.94 18.78 L12.94 15.61 L11 22 L9.06 15.61 L3.06 18.78 L6.24 12.79 L0 11 L6.24 9.21 L3.06 3.22 L9.06 6.39 Z"/>
+        </svg>
+      </div>
+    </div>
+    <div class="features__row">
+      <span class="features__num">٤</span>
+      <div><h3 class="features__heading">أهداف الادخار</h3></div>
+      <p class="features__desc">ضع هدفاً، كالادخار للحج، وتابع ما ادّخرته منه. ويمكنك تصدير معاملاتك ملفَّ <bdi>CSV</bdi> أو تقريرَ <bdi>PDF</bdi>، واستيراد كشف حسابك.</p>
+      <div class="features__motif"></div>
+    </div>
+    <div class="features__row">
+      <span class="features__num">٥</span>
+      <div><h3 class="features__heading">على هاتفك أولاً</h3></div>
+      <p class="features__desc">تبقى بياناتك على هاتفك، إلا إذا فعّلتَ النسخ الاحتياطي السحابي المشفّر، وتشفيره بعبارة مرور لا يعرفها غيرك.</p>
+      <div class="features__motif">
+        <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true">
+          <g fill="none" stroke="#A07C3E" stroke-width="1.2">
+            <rect x="4.4" y="4.4" width="13.2" height="13.2"/>
+            <rect x="4.4" y="4.4" width="13.2" height="13.2" transform="rotate(45 11 11)"/>
+          </g>
+        </svg>
+      </div>
+    </div>
+    <div class="features__row">
+      <span class="features__num">٦</span>
+      <div><h3 class="features__heading">بالعربية والإنجليزية</h3></div>
+      <p class="features__desc">التطبيق كامل باللغتين، وواجهته العربية من اليمين إلى اليسار، بالعناية نفسها في الخط والترتيب.</p>
+      <div class="features__motif"></div>
+    </div>
+  </div>
+</section>
+
+<section class="privacy" id="privacy">
+  <div class="qw-page-header" style="margin-bottom: 56px;">
+    <span>الخصوصية</span>
+    <span style="color: var(--accent)">ملخّص</span>
+    <span>بياناتك عندك</span>
+  </div>
+
+  <div class="privacy__title-row">
+    <div class="qw-eyebrow">عن بياناتك</div>
+    <h2 class="privacy__title">سجلّك<em> على هاتفك.</em></h2>
+  </div>
+
+  <div class="privacy__list">
+    <div class="privacy__row">
+      <span class="privacy__num">١</span>
+      <div><h3 class="privacy__heading">بياناتك ملكك</h3></div>
+      <p class="privacy__desc">تُحفظ بياناتك المالية كلها على هاتفك: المعاملات والميزانيات والفئات والقواعد، ومعها نصّ كل رسالة بنكية. ولا يرفع قواما هذا النص أبداً، ولا حتى في النسخة الاحتياطية. ويبقى الباقي على هاتفك إلا إذا فعّلتَ النسخ الاحتياطي السحابي المشفّر. وليس لدينا خوادم تحتفظ بسجلاتك.</p>
+    </div>
+    <div class="privacy__row">
+      <span class="privacy__num">٢</span>
+      <div><h3 class="privacy__heading">ما يصل إليه التطبيق</h3></div>
+      <p class="privacy__desc"><strong>الرسائل:</strong> رسائل البنوك المدعومة فقط، تُقرأ على هاتفك، ولا تُنشأ معاملات إلا من المُرسِلين الذين تفعّلهم، ولا تُحفظ الرسائل الأخرى ولا رموز التحقق المؤقتة. <strong>الإنترنت:</strong> لتسجيل الدخول بحساب جوجل (اختياري)، والنسخ الاحتياطي المشفّر (اختياري)، وأسعار الصرف (رموز العملات فقط)، وتسجيل هاتفك لدى خدمة الإشعارات من جوجل، وهذا يجري تلقائياً في كل مرة يُشغَّل فيها التطبيق. <strong>التخزين:</strong> لحفظ بياناتك على هاتفك.</p>
+    </div>
+    <div class="privacy__row">
+      <span class="privacy__num">٣</span>
+      <div><h3 class="privacy__heading">نسخ احتياطي مشفّر</h3></div>
+      <p class="privacy__desc">النسخ الاحتياطي اختياري، ويحتاج إلى تسجيل الدخول بحساب جوجل. وعند تفعيله تُشفَّر على هاتفك نسخةٌ من معاملاتك وفئاتك وميزانياتك وقواعدك وبقية سجلّك بمعيار <bdi>AES-256</bdi>، بمفتاحٍ مشتقٍّ من عبارة مرور لا يعرفها غيرك، ثم تُرفع إلى سوبابيس (<bdi>Supabase</bdi>). ولا تُضمَّن نصوص رسائل البنك، بل «بصمة» كل رسالة فقط، وهي رمز قصير مشتق من النص لا يمكن استرجاع الرسالة منه، كي لا تُستورد الرسالة مرتين بعد الاستعادة. لا نستطيع قراءة النسخة، ولا يفكّ تشفيرها غيرك، وإن فقدتَ عبارة المرور تعذّرت الاستعادة.</p>
+    </div>
+    <div class="privacy__row">
+      <span class="privacy__num">٤</span>
+      <div><h3 class="privacy__heading">بلا إعلانات ولا تتبّع</h3></div>
+      <p class="privacy__desc">لا إعلانات، ولا معرّفات إعلانية، ولا أدوات تحليل أو تقارير أعطال. ولا تعالج فايربيس (تسجيل الدخول والإشعارات) وسوبابيس (النسخ الاحتياطي) وخدمة أسعار الصرف بياناتك إلا لتقديم الميزة التي تستخدمها. ولا نبيع بياناتك ولا نشاركها ولا نتربّح منها.</p>
+    </div>
+    <div class="privacy__row">
+      <span class="privacy__num">٥</span>
+      <div><h3 class="privacy__heading">حذف البيانات</h3></div>
+      <p class="privacy__desc">من الإعدادات ← «منطقة الخطر» ← «حذف الحساب والنسخة الاحتياطية» تحذف نسختك السحابية وحسابك في قواما. وتبقى البيانات التي على هاتفك، وتُمحى بإزالة التطبيق أو مسح تخزينه. وإن لم يعد التطبيق لديك، فراسلنا على <a href="mailto:qawama.app@gmail.com"><bdi>qawama.app@gmail.com</bdi></a> من حساب جوجل الذي سجّلت به الدخول، وسنحذف الحساب والنسخة الاحتياطية كليهما خلال ٣٠ يوماً. والخطوات كلها في <a href="delete-data-ar.html">سياسة حذف البيانات</a>.</p>
+    </div>
+    <div class="privacy__row">
+      <span class="privacy__num">٦</span>
+      <div><h3 class="privacy__heading">تواصل معنا</h3></div>
+      <p class="privacy__desc">للأسئلة والتصحيحات وطلبات الحذف: <a href="mailto:qawama.app@gmail.com"><bdi>qawama.app@gmail.com</bdi></a>.</p>
+    </div>
+    <div class="privacy__row">
+      <span class="privacy__num">٧</span>
+      <div><h3 class="privacy__heading">السياسة كاملة</h3></div>
+      <p class="privacy__desc">هذا ملخّص، والسياسة الكاملة تشرح كل إذنٍ وخدمة بالتفصيل: <a href="privacy-ar.html">اقرأ سياسة الخصوصية</a>.</p>
+    </div>
+  </div>
+</section>
+
+<section class="colophon" id="cta">
+  <div class="colophon__mark">
+    <svg width="36" height="36" viewBox="0 0 32 32" aria-hidden="true"><use href="#surah-mark"/></svg>
+  </div>
+  <div class="colophon__divider">
+    <svg width="160" height="7" viewBox="0 0 160 7" aria-hidden="true">
+      <line x1="0" y1="3.5" x2="58" y2="3.5" stroke="#A07C3E" stroke-width="0.6" opacity="0.55"/>
+      <line x1="102" y1="3.5" x2="160" y2="3.5" stroke="#A07C3E" stroke-width="0.6" opacity="0.55"/>
+      <rect x="63.5" y="1" width="5" height="5" fill="none" stroke="#A07C3E" stroke-width="0.8" transform="rotate(45 66 3.5)"/>
+      <rect x="77.5" y="1" width="5" height="5" fill="none" stroke="#A07C3E" stroke-width="0.8" transform="rotate(45 80 3.5)"/>
+      <rect x="91.5" y="1" width="5" height="5" fill="none" stroke="#A07C3E" stroke-width="0.8" transform="rotate(45 94 3.5)"/>
+    </svg>
+  </div>
+  <h2 class="colophon__title">إنفاق متوازن،<em> حياة مباركة.</em></h2>
+  <p class="colophon__tag">قواما لهواتف أندرويد</p>
+  <div class="colophon__ctas">
+    <a class="btn btn--lg" href="#">حمّله من Google Play</a>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="footer__brand">
+    <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+      <path fill="none" stroke="#B8552E" stroke-width="1.2" stroke-linejoin="miter"
+        d="M8 0 L9.4 4.65 L13.78 2.34 L11.47 6.72 L16 8 L11.47 9.28 L13.78 13.66 L9.4 11.35 L8 16 L6.6 11.35 L2.22 13.66 L4.53 9.28 L0 8 L4.53 6.72 L2.22 2.34 L6.6 4.65 Z"/>
+    </svg>
+    <span class="ar">© ٢٠٢٦ قواما</span>
+    <span class="word" lang="en">Qawama</span>
+  </div>
+  <div class="footer__center">صُنع بعناية · سلطنة عُمان</div>
+  <div class="footer__links">
+    <a href="#privacy">الخصوصية</a>
+    <a href="privacy-ar.html">سياسة الخصوصية</a>
+    <a href="delete-data-ar.html">حذف البيانات</a>
+    <a href="mailto:qawama.app@gmail.com">تواصل</a>
+  </div>
+</footer>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <g id="corner" fill="none" stroke="#B8552E" stroke-width="0.7">
+      <path d="M 0 0 L 56 0 L 56 6 L 6 6 L 6 56 L 0 56 Z" fill="#B8552E" fill-opacity="0.05" stroke="none"/>
+      <line x1="0" y1="0" x2="56" y2="0"/><line x1="0" y1="0" x2="0" y2="56"/>
+      <line x1="0" y1="14" x2="14" y2="14"/><line x1="14" y1="0" x2="14" y2="14"/>
+      <rect x="14" y="14" width="14" height="14"/>
+      <rect x="14" y="14" width="10" height="10" transform="rotate(45 19 19)"/>
+      <circle cx="3" cy="3" r="1" fill="#B8552E"/>
+      <circle cx="11" cy="3" r="0.8" fill="#B8552E"/>
+      <circle cx="3" cy="11" r="0.8" fill="#B8552E"/>
+    </g>
+    <g id="surah-mark" fill="none" stroke="#B8552E" stroke-width="0.8">
+      <circle cx="16" cy="16" r="9"/>
+      <circle cx="16" cy="16" r="13"/>
+      <circle cx="27" cy="16" r="1.6" fill="#B8552E"/>
+      <circle cx="23.78" cy="23.78" r="1.6" fill="#B8552E"/>
+      <circle cx="16" cy="27" r="1.6" fill="#B8552E"/>
+      <circle cx="8.22" cy="23.78" r="1.6" fill="#B8552E"/>
+      <circle cx="5" cy="16" r="1.6" fill="#B8552E"/>
+      <circle cx="8.22" cy="8.22" r="1.6" fill="#B8552E"/>
+      <circle cx="16" cy="5" r="1.6" fill="#B8552E"/>
+      <circle cx="23.78" cy="8.22" r="1.6" fill="#B8552E"/>
+      <circle cx="16" cy="16" r="2" fill="#B8552E"/>
+    </g>
+  </defs>
+</svg>
+</body>
+</html>
